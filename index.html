@@ -973,12 +973,12 @@ a.tcard:hover .go{border-color:#e8501a}
 @media (max-width:860px){.pw-split .pw-art.is3d{position:sticky;top:var(--bar);z-index:3;aspect-ratio:auto;height:44vh;max-height:none;border-radius:0 0 18px 18px}}
 
 /* v38 real terrain flyover */
-.pwmap{position:absolute;inset:0;background:linear-gradient(#6f9bd1,#dfe9f2)}
+.pw-art .pwmap,.pw-art .pwmap.maplibregl-map{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(#6f9bd1,#dfe9f2)}
 .pw-art.ismap .pw-hud{z-index:3;text-shadow:0 1px 4px rgba(0,0,0,.9);font-size:13px}
 .pw-art.ismap .pw-hud b{color:#fff;background:#e8501a;padding:2px 8px;border-radius:99px;text-shadow:none}
 .pw-cr{position:absolute;z-index:3;right:10px;top:8px;font:400 10px/1.3 var(--mono);color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.9);text-align:right;max-width:70%}
-.pwm{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ecebe6;color:#0e0e0f;border:2px solid #0e0e0f;font:600 13px/1 var(--mono);font-style:normal;opacity:.6;transition:transform .35s,opacity .35s,background .35s}
-.pwm.on{opacity:1;transform:scale(1.25)}.pwm.top.on{background:#e8501a;color:#fff}
+.pwm{display:grid;place-items:center;box-sizing:border-box;width:28px;min-width:28px;max-width:28px;height:28px;border-radius:50%;background:#ecebe6;color:#0e0e0f;border:2px solid #0e0e0f;font:600 13px/1 var(--mono);font-style:normal;opacity:.6;transition:transform .35s,opacity .35s,background .35s}
+.pwm.on{opacity:1;transform:scale(1.25)}.pwm.fin.on{background:#e8501a;color:#fff}
 .pwh{display:block;width:16px;height:16px;border-radius:50%;background:#e8501a;border:3px solid #fff;box-shadow:0 0 0 6px rgba(232,80,26,.3)}
 </style>
 </head>
@@ -2188,7 +2188,7 @@ window.scrollTo(0, 0);
   addEventListener('hashchange', function(){ setTimeout(start, 80); }); setTimeout(start, 300);
   function flyover(fb){
     var done = false, to = setTimeout(fail, 12000);
-    function fail(){ if (done) return; done = true; clearTimeout(to); var m = art.querySelector('.pwmap'), u = art.querySelector('.pw-hud'); if (m) m.remove(); if (u) u.remove(); art.classList.remove('is3d', 'ismap'); fb(); }
+    function fail(){ if (done) return; done = true; clearTimeout(to); ['.pwmap', '.pw-hud', '.pw-cr'].forEach(function(q){ var e = art.querySelector(q); if (e) e.remove(); }); art.classList.remove('is3d', 'ismap'); fb(); }
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'maplibre-gl.css'; document.head.appendChild(l);
     var s = document.createElement('script'); s.src = 'maplibre-gl.js'; s.onerror = fail; s.onload = function(){ try { build(); } catch (e) { fail(); } }; document.head.appendChild(s);
     function build(){
@@ -2203,7 +2203,7 @@ window.scrollTo(0, 0);
       var box = document.createElement('div'); box.className = 'pwmap'; var hud = document.createElement('div'); hud.className = 'pw-hud'; hud.innerHTML = '<span></span><b></b>';
       var cr = document.createElement('div'); cr.className = 'pw-cr'; cr.textContent = 'Imagery: Sentinel-2 cloudless by EOX. Terrain: Mapzen on AWS.';
       art.classList.add('is3d', 'ismap'); art.appendChild(box); art.appendChild(hud); art.appendChild(cr);
-      var map = new maplibregl.Map({container: box, interactive: false, attributionControl: false, center: at(.02), zoom: 12.7, pitch: 70, bearing: brg(at(0), at(.06)), maxPitch: 80, fadeDuration: 0,
+      var map = new maplibregl.Map({container: box, interactive: false, attributionControl: false, center: at(.02), zoom: 12.7, pitch: 70, bearing: brg(at(0), at(.06)), maxPitch: 85, fadeDuration: 0,
         style: {version: 8, sources: {
           sat: {type: 'raster', tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg'], tileSize: 256, maxzoom: 14},
           dem: {type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 13}},
@@ -2216,14 +2216,17 @@ window.scrollTo(0, 0);
         map.addLayer({id: 'all', type: 'line', source: 'all', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#ecebe6', 'line-width': 2, 'line-opacity': .55, 'line-dasharray': [1, 2.4]}});
         map.addLayer({id: 'go2', type: 'line', source: 'go', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#0e0e0f', 'line-width': 8, 'line-opacity': .5}});
         map.addLayer({id: 'go', type: 'line', source: 'go', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#e8501a', 'line-width': 4.5}});
-        var MS = [.03, .36, .68, 1], mk = MS.map(function(p, k){ var e = document.createElement('div'); e.innerHTML = '<i class="pwm' + (k === 3 ? ' top' : '') + '">' + (k === 3 ? '↑' : k + 1) + '</i>'; new maplibregl.Marker({element: e}).setLngLat(at(p)).addTo(map); return e.firstChild; });
+        var MS = [.03, .36, .68, 1], mk = MS.map(function(p, k){ var e = document.createElement('div'); e.innerHTML = '<i class="pwm' + (k === 3 ? ' fin' : '') + '">' + (k === 3 ? '↑' : k + 1) + '</i>'; e.style.cssText = 'width:28px;height:28px'; new maplibregl.Marker({element: e, pitchAlignment: 'viewport', rotationAlignment: 'viewport'}).setLngLat(at(p)).addTo(map); return e.firstChild; });
         var he = document.createElement('div'); he.innerHTML = '<i class="pwh"></i>'; var hm = new maplibregl.Marker({element: he}).setLngLat(at(.02)).addTo(map);
+        var AL = [2860, 2610, 3440, 3867, 3985, 4410, 4620, 4940, 5164, 5364];
+        function alt(q){ var f = Math.min(1, Math.max(0, q)) * N, j = 0; while (j < vi.length - 2 && f > vi[j + 1]) j++; var u = Math.min(1, Math.max(0, (f - vi[j]) / (vi[j + 1] - vi[j]))); return AL[j] + (AL[j + 1] - AL[j]) * u; }
+        if (map.setCenterClampedToGround) map.setCenterClampedToGround(false);
         var cur = .02, bb = map.getBearing(), names = ['Level 1 / Trail day', 'Level 2 / Sierra trek', 'Level 3 / Patagonia W Trek', 'Everest Base Camp'], steps = route.querySelectorAll('.pw-step'), act = -1, lastI = -1;
         function frame(){
           requestAnimationFrame(frame); if (!view.classList.contains('on')) return;
           var rc = route.getBoundingClientRect(), tg = Math.min(1, Math.max(.02, (innerHeight * .55 - rc.top) / rc.height)); cur += (tg - cur) * .06;
           var p = at(cur), want = brg(at(cur - .03), at(cur + .07)), df = ((want - bb + 540) % 360) - 180; bb += df * .05;
-          map.jumpTo({center: at(cur + .012), bearing: bb, pitch: 70, zoom: 12.7}); hm.setLngLat(p);
+          var rb = bb * Math.PI / 180, to2 = at(cur + .02), fr = [to2[0] - Math.sin(rb) * .046 / Math.cos(to2[1] * Math.PI / 180), to2[1] - Math.cos(rb) * .046]; map.jumpTo(map.calculateCameraOptionsFromTo(new maplibregl.LngLat(fr[0], fr[1]), alt(cur) * 1.25 + 2900, new maplibregl.LngLat(to2[0], to2[1]), alt(cur + .02) * 1.25)); hm.setLngLat(p);
           var ix = Math.max(2, Math.ceil(cur * N)); if (ix !== lastI){ lastI = ix; map.getSource('go').setData({type: 'Feature', geometry: {type: 'LineString', coordinates: pts.slice(0, ix).concat([p])}}); }
           mk.forEach(function(e, k){ e.classList.toggle('on', cur >= MS[k] - .01); });
           var k = cur < .3 ? 0 : cur < .62 ? 1 : cur < .93 ? 2 : 3, pl = 0; for (var j = 0; j < vi.length; j++) if (cur * N >= vi[j] - 6) pl = j;

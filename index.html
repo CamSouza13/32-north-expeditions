@@ -1028,6 +1028,11 @@ a.tcard:hover .go{border-color:#e8501a}
 .pw-sct .k{margin:10px 0 0;font-size:16px;line-height:1.45;max-width:38ch}
 .pw-sct a{display:inline-block;margin-top:14px;color:#fff;font-weight:600;text-underline-offset:3px}
 @media (max-width:860px){.pw-sct h4{font-size:22px}.pw-sct .k{font-size:14px;margin-top:6px}.pw-sct a{margin-top:8px}}
+
+/* v43 footage flyover with milestone scenes */
+.pw-art.isvid > video{transition:transform 1.4s cubic-bezier(.5,0,.2,1)}
+.pw-art.isvid.zoom > video{transform:scale(1.5)}
+.pw-art.isvid.zoom .pw-ov,.pw-art.isvid.zoom .pw-mk{opacity:0}.pw-art.isvid .pw-ov,.pw-art.isvid .pw-mk{transition:opacity .5s}
 </style>
 </head>
 <body>
@@ -2397,12 +2402,12 @@ window.scrollTo(0, 0);
   var view = document.querySelector('.view[data-view="pathways"]'); if (!view) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SET = [
-    {host: null, clip: 'trail', d: 'M6 88 C22 84 26 70 40 66 S58 58 62 46 S80 34 90 16', track: document.querySelector('.pw-route'), items: document.querySelectorAll('.pw-route .pw-step'), names: ['Level 1 / Trail day', 'Level 2 / Sierra trek', 'Level 3 / Patagonia W Trek', 'Everest Base Camp'], main: true},
+    {host: document.querySelector('.pw-split .pw-art'), clip: 'mfly', d: 'M6 88 C22 84 26 70 40 66 S58 58 62 46 S80 34 90 16', track: document.querySelector('.pw-route'), items: document.querySelectorAll('.pw-route .pw-step'), names: ['Level 1 / Trail day', 'Level 2 / Sierra trek', 'Level 3 / Patagonia W Trek', 'Everest Base Camp'], main: true},
     {key: 'Snow', clip: 'ski', d: 'M10 90 C20 70 34 74 40 58 S50 44 60 40 S70 22 78 12'},
     {key: 'Vessel', clip: 'sea', d: 'M8 86 C30 80 40 66 52 58 S74 50 88 40'},
     {key: 'Water', clip: 'surf', d: 'M6 72 C24 78 36 62 50 64 S72 52 92 46'},
     {key: 'Rock', clip: 'rock', d: 'M40 92 C44 78 52 74 50 60 S56 44 54 32 S60 18 58 8'},
-    {key: 'Science', clip: 'ice', d: 'M10 84 C26 80 30 64 46 60 S66 50 72 36 S84 26 90 18'}];
+    {key: 'Science', clip: 'dive', d: 'M10 84 C26 80 30 64 46 60 S66 50 72 36 S84 26 90 18'}];
   var NS = 'http://www.w3.org/2000/svg', live = [];
   SET.forEach(function(S){
     if (S.key){ var card = document.querySelector('.pw-soon[data-fly="' + S.key + '"]'); if (!card) return; S.host = card.querySelector('.pw-fly'); S.track = card; S.items = card.querySelectorAll('.pw-tx li'); }
@@ -2445,7 +2450,7 @@ window.scrollTo(0, 0);
   var art = document.querySelector('.pw-split .pw-art'), route = document.querySelector('.pw-route'), view = document.querySelector('.view[data-view="pathways"]');
   if (!art || !route || !view || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var started = false, TILE = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/';
-  function start(){ if (started || !view.classList.contains('on')) return; started = true; Promise.all([import('./three.module.min.js'), dem()]).then(function(r){ init(r[0], r[1]); }).catch(function(){}); }
+  function start(){ if (started || !view.classList.contains('on')) return; started = true; Promise.reject().then(function(r){ init(r[0], r[1]); }).catch(function(){}); }
   addEventListener('hashchange', function(){ setTimeout(start, 80); }); setTimeout(start, 300);
   function dem(){ return new Promise(function(res){ var c = document.createElement('canvas'); c.width = c.height = 512; var x = c.getContext('2d', {willReadFrequently: true}), n = 0, bad = false;
     [[1517, 857, 0, 0], [1518, 857, 256, 0], [1517, 858, 0, 256], [1518, 858, 256, 256]].forEach(function(t){ var im = new Image(); im.crossOrigin = 'anonymous';
@@ -2522,6 +2527,27 @@ window.scrollTo(0, 0);
       r.render(sc, cam);
     })();
   }
+})();
+</script>
+
+<script>
+(function(){
+  var art = document.querySelector('.pw-split .pw-art'), route = document.querySelector('.pw-route'), view = document.querySelector('.view[data-view="pathways"]');
+  if (!art || !route || !view) return;
+  var MED = ['trail', 's_tent', 's_fire', 's_ridge'], MS = [.03, .36, .68, 1], si = -1;
+  var scenes = [].map.call(route.querySelectorAll('.pw-step'), function(st, k){
+    var s = document.createElement('div'), md = document.createElement('video'), lk = st.querySelector('.pw-ft a'), tx = document.createElement('div'); s.className = 'pw-sc';
+    md.muted = true; md.loop = true; md.playsInline = true; md.setAttribute('playsinline', ''); md.setAttribute('muted', ''); md.preload = 'none'; md.poster = 'pw_' + MED[k] + '.jpg'; md.src = MED[k] + '.mp4';
+    tx.className = 'pw-sct'; tx.innerHTML = '<span></span><h4></h4><p class="w"></p><p class="k"></p><a></a>';
+    tx.children[0].textContent = k === 3 ? 'Expedition' : 'Level ' + (k + 1); tx.children[1].textContent = st.querySelector('h3').textContent; tx.children[2].textContent = st.querySelector('.pw-wh').textContent; tx.children[3].textContent = st.querySelector('.pw-sk').textContent;
+    tx.children[4].textContent = lk.textContent; tx.children[4].href = lk.getAttribute('href'); s.appendChild(md); s.appendChild(tx); art.appendChild(s); return {el: s, md: md}; });
+  (function frame(){
+    requestAnimationFrame(frame); if (!view.classList.contains('on')) return;
+    var rc = route.getBoundingClientRect(), tg = Math.min(1, Math.max(.02, (innerHeight * .55 - rc.top) / rc.height)), ni = -1, vis = rc.bottom > 0 && rc.top < innerHeight;
+    if (vis) MS.forEach(function(t, j){ if (Math.abs(tg - t) < (j === si ? .085 : .065)) ni = j; });
+    if (ni === si) return; si = ni; art.classList.toggle('zoom', ni >= 0);
+    scenes.forEach(function(sn, j){ var on = j === si; sn.el.classList.toggle('on', on); if (on){ var pr = sn.md.play(); if (pr && pr.catch) pr.catch(function(){}); } else sn.md.pause(); });
+  })();
 })();
 </script>
 </body>

@@ -1044,6 +1044,12 @@ a.tcard:hover .go{border-color:#e8501a}
 .pw-fly.isvid .pw-ov,.pw-fly.isvid .pw-mk{transition:opacity .5s}.pw-fly.isvid.zoom .pw-ov,.pw-fly.isvid.zoom .pw-mk{opacity:0}
 .pw-sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:760px){.pw-pin .pw-soon{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.pw-pin .pw-tx{align-self:end}}
+
+/* v45 clips only */
+.pw-ov,.pw-mk,.isvid > .pw-hud{display:none!important}
+.pw-pin{height:480vh}
+.pw-sc{transform:none;transition:opacity .7s ease}
+.isvid.zoom > video{transform:none!important}
 </style>
 </head>
 <body>
@@ -2423,7 +2429,7 @@ window.scrollTo(0, 0);
   SET.forEach(function(S){
     if (S.key){ var card = document.querySelector('.pw-soon[data-fly="' + S.key + '"]'); if (!card) return; S.host = card.querySelector('.pw-fly'); S.track = card.parentNode; S.items = card.querySelectorAll('.pw-tx li'); }
     if (!S.host) return;
-    var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'none'; v.poster = 'pw_' + S.clip + '.jpg'; v.src = S.clip + '.mp4';
+    var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'none'; v.poster = 'pw_' + S.clip + '.jpg';
     var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'pw-ov'); sv.setAttribute('viewBox', '0 0 100 100'); sv.setAttribute('preserveAspectRatio', 'none');
     function mk(c, d){ var p = document.createElementNS(NS, 'path'); p.setAttribute('class', c); if (d) p.setAttribute('d', d); sv.appendChild(p); return p; }
     var ghost = mk('g', S.d), cas = mk('c'), go = mk('o'), L = 0, pts = [];
@@ -2441,7 +2447,7 @@ window.scrollTo(0, 0);
       var n = Math.max(1, Math.floor(S.cur * 140)), p = place(S.cur), d = 'M' + pts.slice(0, n + 1).map(function(a){ return a[0].toFixed(2) + ' ' + a[1].toFixed(2); }).join('L') + 'L' + p[0].toFixed(2) + ' ' + p[1].toFixed(2);
       cas.setAttribute('d', d); go.setAttribute('d', d); me.style.left = p[0] + '%'; me.style.top = p[1] + '%';
       dots.forEach(function(e, k){ e.classList.toggle('on', S.cur >= MS[k] - .01); });
-      var k = S.cur < .3 ? 0 : S.cur < .62 ? 1 : S.cur < .93 ? 2 : 3;
+      var k = S.main ? (S.cur < .28 ? 0 : S.cur < .55 ? 1 : S.cur < .8 ? 2 : 3) : (S.cur < .2 ? 0 : S.cur < .42 ? 1 : S.cur < .64 ? 2 : 3);
       if (k !== S.act){ S.act = k; S.items.forEach(function(e, j){ e.classList.toggle('act', j === k); }); hud.firstChild.textContent = S.names ? S.names[k] : (S.items[k] ? S.items[k].textContent : ''); hud.lastChild.textContent = k === 3 ? 'Expedition' : 'Level ' + (k + 1); }
     };
     S.video = v; live.push(S);
@@ -2555,7 +2561,7 @@ window.scrollTo(0, 0);
   (function frame(){
     requestAnimationFrame(frame); if (!view.classList.contains('on')) return;
     var rc = route.getBoundingClientRect(), tg = Math.min(1, Math.max(.02, (innerHeight * .55 - rc.top) / rc.height)), ni = -1, vis = rc.bottom > 0 && rc.top < innerHeight;
-    if (vis) MS.forEach(function(t, j){ if (Math.abs(tg - t) < (j === si ? .085 : .065)) ni = j; });
+    if (vis) ni = tg < .28 ? 0 : tg < .55 ? 1 : tg < .8 ? 2 : 3;
     if (ni === si) return; si = ni; art.classList.toggle('zoom', ni >= 0);
     scenes.forEach(function(sn, j){ var on = j === si; sn.el.classList.toggle('on', on); if (on){ var pr = sn.md.play(); if (pr && pr.catch) pr.catch(function(){}); } else sn.md.pause(); });
   })();
@@ -2578,7 +2584,7 @@ window.scrollTo(0, 0);
     requestAnimationFrame(frame); if (!view.classList.contains('on')) return;
     all.forEach(function(A){
       var rc = A.pin.getBoundingClientRect(), vis = rc.bottom > 0 && rc.top < innerHeight, tg = Math.min(1, Math.max(.02, (90 - rc.top) / Math.max(1, rc.height - innerHeight))), ni = -1;
-      if (vis) MS.forEach(function(t, j){ if (Math.abs(tg - t) < (j === A.si ? .085 : .065)) ni = j; });
+      if (vis) ni = tg < .2 ? 0 : tg < .42 ? 1 : tg < .64 ? 2 : 3;
       if (ni === A.si) return; A.si = ni; A.host.classList.toggle('zoom', ni >= 0);
       A.sc.forEach(function(sn, j){ var on = j === ni; sn.el.classList.toggle('on', on); if (sn.md){ if (on){ var pr = sn.md.play(); if (pr && pr.catch) pr.catch(function(){}); } else sn.md.pause(); } });
     });

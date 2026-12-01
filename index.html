@@ -1181,7 +1181,6 @@ html body .view .pf .pf-head h2{margin:0!important;font:600 clamp(28px,3.6vw,48p
     <a href="#/trips">Trips</a>
     <a href="#/pathways">Pathways</a>
     <a href="#/films">Films</a>
-    <a href="#/shop">Shop</a>
     <a href="#/partners">Partners</a>
     <a href="#/science">Science</a>
     <a href="#/about">About</a>
@@ -1625,7 +1624,7 @@ html body .view .pf .pf-head h2{margin:0!important;font:600 clamp(28px,3.6vw,48p
     <div><a class="logo" href="#/"><img class="lmark" src="logo_s.png" alt=""><span>32 North</span></a><p>San Diego, California<br>32°42′57″N 117°09′40″W</p></div>
     <div><h4>Trips</h4><a href="#/trips">All trips</a><a href="#/trips/exp">Partner expeditions</a><a href="#/trips/local">San Diego trips</a><a href="#/trip/ski">British Columbia cat skiing</a><a href="#/trip/ice">Svalbard ski and sail</a><a href="#/trip/everest">Everest Base Camp trek</a><a href="#/trip/kili">Kilimanjaro</a><a href="#/trip/pack">Patagonia W Trek</a><a href="#/trip/costa">Costa Rica surfing</a><a href="#/trip/sea">Offshore days</a></div>
     <div><h4>Book</h4><a href="#/book">Request dates</a><a href="#/faq">Questions</a><a href="mailto:32northexp@gmail.com">Email us</a></div>
-    <div><h4>Company</h4><a href="#/about">About</a><a href="#/partners">Partner standards</a><a href="#/science">Science expeditions</a><a href="#/team">Science team</a><a href="#/films">Films</a><a href="#/shop">Shop</a><button type="button" id="replay">Replay the intro</button></div>
+    <div><h4>Company</h4><a href="#/about">About</a><a href="#/partners">Partner standards</a><a href="#/science">Science expeditions</a><a href="#/team">Science team</a><a href="#/films">Films</a><button type="button" id="replay">Replay the intro</button></div>
   </div>
   <div class="wrap fine2">© 2026 32 North Expeditions</div>
 </footer>
@@ -2128,6 +2127,7 @@ window.scrollTo(0, 0);
     return true;
   }
   function route(){
+    if (/^#\/shop/.test(location.hash)){ location.replace('#/'); return; }
     var p = (location.hash || '').replace(/^#\/?/, '').split('/'), name = p[0] || 'home';
     if (name === 'trip' && !showTrip(p[1])) name = 'trips';
     if (!document.querySelector('.view[data-view="' + name + '"]')) name = 'home';

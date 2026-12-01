@@ -1148,6 +1148,19 @@ html body .view .pf .pf-head h2{margin:0!important;font:600 clamp(28px,3.6vw,48p
 .pw-link.pf-card em{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:600;background:#e8501a;color:#fff;border-radius:999px;padding:12px 20px}
 .pw-link.pf-card:hover b{text-decoration:none}.pw-link.pf-card:hover em{background:#fff;color:#0e0e0f}
 @media (min-width:1100px){.view[data-view="home"] [data-grid="local"]{overflow:visible}.view[data-view="home"] [data-grid="local"] > *{flex:1 1 0;min-width:0}}
+
+/* v50 award visuals */
+.av-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:26px}
+.av-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.av{margin:0;background:#0e0e0f;color:#ecebe6;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.av img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.av figcaption{padding:16px 20px 22px}
+.av span{display:block;font:400 13px/1.4 var(--mono);color:#e8501a}
+.av b{display:block;margin:6px 0 6px;font:600 clamp(19px,1.9vw,25px)/1.15 var(--head);color:#fff}
+.av i{display:block;font-style:normal;font-size:15px;line-height:1.45;opacity:.78}
+.av-note{margin-top:26px}.av-ai{margin:10px 0 0;font-size:13px;opacity:.6}
+@media (max-width:900px){.av-grid,.av-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.av figcaption{padding:12px 14px 16px}.av i{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -1556,42 +1569,21 @@ html body .view .pf .pf-head h2{margin:0!important;font:600 clamp(28px,3.6vw,48p
     </div></section>
     <section class="alt"><div class="wrap">
       <div class="pw-head"><div><h2>What each level earns</h2></div></div>
-      <div class="aw-rows">
-        <div><span>Level 1</span><b>Skill patch</b><i>One for each skill you complete.</i></div>
-        <div><span>Level 2</span><b>Pathway bandana</b><i>Printed with the chart.</i></div>
-        <div><span>Level 3</span><b>Pathway shirt</b><i>One design for each pathway.</i></div>
-        <div><span>Expedition</span><b>Expedition shirt</b><i>Carries the bearing from San Diego and the year.</i></div>
-        <div><span>Full pathway</span><b>Chart hoodie</b><i>With your pathway's route on the back.</i></div>
-        <div><span>Three expeditions</span><b>Expedition flag</b><i>Signed by the guides who led you.</i></div>
-      </div>
+      <div class="av-grid "><figure class="av"><img src="aw_gear-skill-patch.jpg" alt="Skill patch award design" loading="lazy" width="640" height="640"><figcaption><span>Level 1</span><b>Skill patch</b><i>One for each skill you complete.</i></figcaption></figure><figure class="av"><img src="aw_gear-bandana.jpg" alt="Pathway bandana award design" loading="lazy" width="640" height="640"><figcaption><span>Level 2</span><b>Pathway bandana</b><i>Printed with the chart.</i></figcaption></figure><figure class="av"><img src="aw_gear-pathway-shirt.jpg" alt="Pathway shirt award design" loading="lazy" width="640" height="640"><figcaption><span>Level 3</span><b>Pathway shirt</b><i>One design for each pathway.</i></figcaption></figure><figure class="av"><img src="aw_gear-expedition-shirt.jpg" alt="Expedition shirt award design" loading="lazy" width="640" height="640"><figcaption><span>Expedition</span><b>Expedition shirt</b><i>Carries the bearing from San Diego and the year.</i></figcaption></figure><figure class="av"><img src="aw_gear-chart-hoodie.jpg" alt="Chart hoodie award design" loading="lazy" width="640" height="640"><figcaption><span>Full pathway</span><b>Chart hoodie</b><i>With your pathway's route on the back.</i></figcaption></figure><figure class="av"><img src="aw_gear-expedition-flag.jpg" alt="Expedition flag award design" loading="lazy" width="640" height="640"><figcaption><span>Three expeditions</span><b>Expedition flag</b><i>Signed by the guides who led you.</i></figcaption></figure></div>
     </div></section>
     <section><div class="wrap">
       <div class="pw-head"><div><h2>Pathway awards</h2><p>Finish all four steps of a pathway and you hold its award. Each has its own name.</p></div></div>
-      <div class="aw-grid"><div><span>Mountain</span><b>Base Camp</b><i>Trail day through Everest Base Camp</i></div><div><span>Snow</span><b>First Tracks</b><i>Avalanche course through Svalbard</i></div><div><span>Vessel</span><b>Watch Leader</b><i>Offshore day through the Arctic passage</i></div><div><span>Water</span><b>Open Water</b><i>Surf day through the Costa Rica week</i></div><div><span>Rock</span><b>Lead</b><i>Crag day through Joshua Tree</i></div><div><span>Science</span><b>Field Team</b><i>Field methods through a science expedition</i></div></div>
+      <div class="av-grid "><figure class="av"><img src="aw_base-camp.jpg" alt="Base Camp award design" loading="lazy" width="640" height="640"><figcaption><span>Mountain</span><b>Base Camp</b><i>Trail day through Everest Base Camp</i></figcaption></figure><figure class="av"><img src="aw_first-tracks.jpg" alt="First Tracks award design" loading="lazy" width="640" height="640"><figcaption><span>Snow</span><b>First Tracks</b><i>Avalanche course through Svalbard</i></figcaption></figure><figure class="av"><img src="aw_watch-leader.jpg" alt="Watch Leader award design" loading="lazy" width="640" height="640"><figcaption><span>Vessel</span><b>Watch Leader</b><i>Offshore day through the Arctic passage</i></figcaption></figure><figure class="av"><img src="aw_open-water.jpg" alt="Open Water award design" loading="lazy" width="640" height="640"><figcaption><span>Water</span><b>Open Water</b><i>Surf day through the Costa Rica week</i></figcaption></figure><figure class="av"><img src="aw_lead.jpg" alt="Lead award design" loading="lazy" width="640" height="640"><figcaption><span>Rock</span><b>Lead</b><i>Crag day through Joshua Tree</i></figcaption></figure><figure class="av"><img src="aw_field-team.jpg" alt="Field Team award design" loading="lazy" width="640" height="640"><figcaption><span>Science</span><b>Field Team</b><i>Field methods through a science expedition</i></figcaption></figure></div>
     </div></section>
-    <section class="alt"><div class="wrap two">
-      <div><h2>Across pathways</h2><p class="lede">Some awards take more than one pathway.</p></div>
-      <div>
-        <div class="person"><h3>Sea to Summit</h3><span class="role">Water and Mountain</span><p>Hold both pathway awards.</p></div>
-        <div class="person"><h3>Under Sail and Snow</h3><span class="role">Vessel and Snow</span><p>Hold both pathway awards. They share an expedition, so it is one trip to finish two.</p></div>
-        <div class="person"><h3>Full Chart</h3><span class="role">Every bearing</span><p>Complete an expedition in each direction on the chart from San Diego.</p></div>
-        <div class="person"><h3>Milestones</h3><span class="role">5, 10 and 25 skills</span><p>A numbered shirt at each count, across any pathways.</p></div>
-      </div>
+    <section class="alt"><div class="wrap">
+      <div class="pw-head"><div><h2>Across pathways</h2><p>Some awards take more than one pathway.</p></div></div>
+      <div class="av-grid four"><figure class="av"><img src="aw_sea-to-summit.jpg" alt="Sea to Summit award design" loading="lazy" width="640" height="640"><figcaption><span>Water and Mountain</span><b>Sea to Summit</b><i>Hold both pathway awards.</i></figcaption></figure><figure class="av"><img src="aw_under-sail-and-snow.jpg" alt="Under Sail and Snow award design" loading="lazy" width="640" height="640"><figcaption><span>Vessel and Snow</span><b>Under Sail and Snow</b><i>Hold both pathway awards. They share an expedition, so it is one trip to finish two.</i></figcaption></figure><figure class="av"><img src="aw_full-chart.jpg" alt="Full Chart award design" loading="lazy" width="640" height="640"><figcaption><span>Every bearing</span><b>Full Chart</b><i>Complete an expedition in each direction on the chart from San Diego.</i></figcaption></figure><figure class="av"><img src="aw_milestones.jpg" alt="Milestones award design" loading="lazy" width="640" height="640"><figcaption><span>5, 10 and 25 skills</span><b>Milestones</b><i>A numbered shirt at each count, across any pathways.</i></figcaption></figure></div>
     </div></section>
-    <section><div class="wrap two">
-      <div>
-        <h2>Annual awards</h2>
-        <p class="lede">Given each December. The guides and 32 North judge them on what happened on the trips. Nothing is drawn at random, and nothing is ranked by money spent.</p>
-        <p class="note">Each winner receives an engraved award and a place on the permanent roll on this page.</p>
-      </div>
-      <div>
-        <div class="person"><h3>Navigator of the Year</h3><span class="role">Most progress in one year</span><p>For the guest who moved furthest along their pathways between January and December.</p></div>
-        <div class="person"><h3>Guide's Pick</h3><span class="role">Chosen by the operators</span><p>For the guest the guides would most want back on their rope, in their boat or on their trail.</p></div>
-        <div class="person"><h3>First Bearing</h3><span class="role">Best first expedition</span><p>For a guest who started at Level 1 and finished their first expedition within the year.</p></div>
-        <div class="person"><h3>Field Notes</h3><span class="role">Best record of a trip</span><p>For the logbook entry, photographs or written account that best shows what a trip was like.</p></div>
-        <div class="person"><h3>Host of the Year</h3><span class="role">For trip hosts</span><p>For the host whose group trained up through a pathway together.</p></div>
-        <div class="person"><h3>Operator of the Year</h3><span class="role">Rated by guests</span><p>For the partner whose guests rated their trip highest.</p></div>
-      </div>
+    <section><div class="wrap">
+      <div class="pw-head"><div><h2>Annual awards</h2><p>Given each December. The guides and 32 North judge them on what happened on the trips. Nothing is drawn at random, and nothing is ranked by money spent.</p></div></div>
+      <div class="av-grid "><figure class="av"><img src="aw_navigator-of-the-year.jpg" alt="Navigator of the Year award design" loading="lazy" width="640" height="640"><figcaption><span>Most progress in one year</span><b>Navigator of the Year</b><i>For the guest who moved furthest along their pathways between January and December.</i></figcaption></figure><figure class="av"><img src="aw_guides-pick.jpg" alt="Guide's Pick award design" loading="lazy" width="640" height="640"><figcaption><span>Chosen by the operators</span><b>Guide's Pick</b><i>For the guest the guides would most want back on their rope, in their boat or on their trail.</i></figcaption></figure><figure class="av"><img src="aw_first-bearing.jpg" alt="First Bearing award design" loading="lazy" width="640" height="640"><figcaption><span>Best first expedition</span><b>First Bearing</b><i>For a guest who started at Level 1 and finished their first expedition within the year.</i></figcaption></figure><figure class="av"><img src="aw_field-notes.jpg" alt="Field Notes award design" loading="lazy" width="640" height="640"><figcaption><span>Best record of a trip</span><b>Field Notes</b><i>For the logbook entry, photographs or written account that best shows what a trip was like.</i></figcaption></figure><figure class="av"><img src="aw_host-of-the-year.jpg" alt="Host of the Year award design" loading="lazy" width="640" height="640"><figcaption><span>For trip hosts</span><b>Host of the Year</b><i>For the host whose group trained up through a pathway together.</i></figcaption></figure><figure class="av"><img src="aw_operator-of-the-year.jpg" alt="Operator of the Year award design" loading="lazy" width="640" height="640"><figcaption><span>Rated by guests</span><b>Operator of the Year</b><i>For the partner whose guests rated their trip highest.</i></figcaption></figure></div>
+      <p class="note av-note">Each winner receives an engraved award and a place on the permanent roll on this page.</p>
+      <p class="av-ai">Images are design illustrations. Finished pieces may differ.</p>
     </div></section>
     <section class="alt"><div class="wrap two">
       <div><h2>How the year runs</h2></div>

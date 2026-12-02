@@ -1170,6 +1170,40 @@ html body .view .pf .pf-head h2{margin:0!important;font:600 clamp(28px,3.6vw,48p
 footer .logo .m32{height:34px}
 .logo{gap:8px}
 .tcard .mk32{height:18px;width:auto;display:block}
+
+/* v54 operator material on trip pages */
+.tx{padding-top:8px!important}
+.tx h2{margin-bottom:14px}
+.tx .lede{max-width:70ch;margin-bottom:26px}
+.tx-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tx-gal figure{margin:0;min-width:0}
+.tx-two>div{min-width:0}
+.tx-gal figure:first-child{grid-column:span 2;grid-row:span 2}
+.tx-gal a{display:block;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:3/2}
+.tx-gal figure:first-child a{aspect-ratio:auto}
+.tx-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.tx-gal figcaption,.tx-film figcaption{display:flex;justify-content:space-between;gap:12px;padding:8px 2px 0;font-size:14px;line-height:1.35}
+.tx-gal figcaption b{font-weight:600}
+.tx-gal figcaption span,.tx-film figcaption span{color:var(--dim);text-align:right;flex:none;max-width:50%}
+.tx-gal figure:first-child{display:flex;flex-direction:column}
+.tx-gal figure:first-child a{flex:1}
+.tx-film{margin:22px 0 0}
+.tx-film video{width:100%;display:block;border-radius:14px;background:#111;aspect-ratio:16/9}
+.tx-film figcaption span{white-space:normal}
+.tx-two{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.tx-days{list-style:none;margin:0;padding:0}
+.tx-days li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tx-days li>b{font:600 14px/1.6 var(--mono,monospace);color:var(--dim)}
+.tx-days h3{font:600 19px/1.25 var(--head);margin:0 0 4px;color:var(--ink);text-transform:none;letter-spacing:0}
+.tx-days p{margin:0;color:var(--dim)}
+.tx-deps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tx-deps a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
+.tx-deps a:hover,.tx-deps a:focus-visible{border-color:var(--ink)}
+.tx .note{margin-top:16px}
+.tx-notice{margin-top:22px;padding:14px 16px;border-left:3px solid #e8501a;background:rgba(232,80,26,.07);border-radius:0 10px 10px 0;font-size:15px}
+.tx-credit{position:absolute;right:14px;bottom:12px;z-index:2;font-size:12px;color:#ecebe6;background:rgba(14,14,15,.55);padding:4px 9px;border-radius:8px}
+@media (max-width:860px){.tx-two{grid-template-columns:1fr}.tx-gal{grid-template-columns:1fr 1fr}.tx-gal figure:first-child{grid-column:span 2;grid-row:auto}.tx-gal figure:first-child a{aspect-ratio:3/2}.tx-gal figcaption{flex-direction:column;gap:0}.tx-gal figcaption span{text-align:left;max-width:none}}
+@media (max-width:480px){.tx-deps{grid-template-columns:1fr}.tx-days li{grid-template-columns:52px 1fr}}
 </style>
 </head>
 <body>
@@ -1316,11 +1350,12 @@ footer .logo .m32{height:34px}
         <p class="note" id="t-who"></p><p class="note" id="t-pw" hidden></p>
       </div>
       <aside class="facts">
-        <dl><div><dt>Type</dt><dd id="t-type2"></dd></div><div><dt>Length</dt><dd id="t-len"></dd></div><div><dt>Run with</dt><dd id="t-op"></dd></div><div><dt>Starts in</dt><dd id="t-start"></dd></div><div><dt>Group</dt><dd>Small group</dd></div><div><dt>Dates</dt><dd>Being scheduled</dd></div><div><dt>Price</dt><dd>Sent with dates</dd></div></dl>
+        <dl><div><dt>Type</dt><dd id="t-type2"></dd></div><div><dt>Length</dt><dd id="t-len"></dd></div><div><dt>Run with</dt><dd id="t-op"></dd></div><div><dt>Starts in</dt><dd id="t-start"></dd></div><div><dt>Group</dt><dd id="t-group">Small group</dd></div><div><dt>Dates</dt><dd id="t-dates">Being scheduled</dd></div><div><dt>Price</dt><dd id="t-price">Sent with dates</dd></div></dl>
         <a class="btn" id="t-book" href="#/book">Request dates</a>
         <p class="fine">No payment is taken on this site.</p>
       </aside>
     </div></section>
+    <div id="t-extra"></div>
     <section class="alt"><div class="wrap two">
       <div><p class="eyebrow">Where it goes</p><h2 id="m-title"></h2><p class="lede" id="m-text"></p>
         <dl class="mfacts"><div><dt>Leaves from</dt><dd id="m-from"></dd></div><div><dt id="m-dk"></dt><dd id="m-dv"></dd></div></dl>
@@ -2037,12 +2072,13 @@ window.scrollTo(0, 0);
   var $ = function(id){ return document.getElementById(id); };
   var all = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TX = {"pack": {"hero": ["op_cn_hero.jpg", "Grey Glacier, Torres del Paine. Photo: Chile Nativo"], "card": "op_cn_1.jpg", "group": "1 to 8 guests", "price": "$2,800 per person", "priceNote": "Chile Nativo price for the 2026 to 2027 season, for groups of two to eight. One guest travelling alone pays $4,400. A single tent adds $500 per person.", "season": "2026 to 2027 season", "deps": [["2026-12-29", "2027-01-02"], ["2027-01-02", "2027-01-06"], ["2027-01-10", "2027-01-14"], ["2027-01-22", "2027-01-26"], ["2027-02-15", "2027-02-19"], ["2027-03-20", "2027-03-24"], ["2027-04-01", "2027-04-05"], ["2027-04-19", "2027-04-23"], ["2027-04-23", "2027-04-27"]], "depNote": "Chile Nativo may open more dates. Ask for a date that is not listed and we will check it.", "days": [["The Paine Massif from a distance", "Two-hour transfer from Puerto Natales. Hike from Estancia Lazo to Weber Bridge: 5 hours, 13 km. First night at Riverside Camp."], ["Grey Glacier by boat", "Three-hour round trip by boat on Grey Lake to the glacier face. Hike to the Condor lookout: 1.5 hours, 3 km."], ["The French Valley", "Catamaran across the lake, 35 minutes each way. Round-trip hike into the French Valley: 7 to 8 hours, 17 km."], ["Salto Grande and the Aonikenk Trail", "Hike to Salto Grande and Mirador Los Cuernos: 2.5 hours, 6 km. Hike from Lago Sarmiento to Laguna Amarga: 2.5 to 3 hours, 6.5 km."], ["The base of the Towers", "Round-trip hike to the Towers lookout: 8 to 10 hours, 22 km. Two-hour transfer back to Puerto Natales."]], "dayNote": "Nights one to four are at Riverside Camp in a single or twin tent. Breakfast, a box lunch and dinner are included on the full days. Chile Nativo confirms each booking against availability from its local providers.", "std": ["Registration with Sernatur, the Chilean national tourism service", "A current Wilderness First Responder certificate", "The Torres del Paine guide credential, which requires at least three seasons worked in the park"], "stdLead": "Chile Nativo requires each guide on this trek to hold:", "stdNote": "One guide leads every six guests.", "notice": "Chile Nativo reports that works at Puerto Natales Airport are planned for January to March 2027, with partial operations expected. Check your flights before you book.", "galTitle": "The trek and the camp", "gal": [["op_cn_2.jpg", "Grey Glacier from the lookout", "Photo: Chile Nativo", "A hiker looks out over Grey Glacier from a forested ridge"], ["op_cn_3.jpg", "The boat on Grey Lake", "Photo: Chile Nativo", "Passengers on the deck of a boat with the Paine peaks behind"], ["op_cn_4.jpg", "The face of Grey Glacier", "Photo: Chile Nativo", "Blue ice towers at the face of Grey Glacier"], ["op_cn_5.jpg", "Lenga forest on the trail", "Photo: Chile Nativo", "A hiker with poles walks through lenga forest"], ["op_cn_6.jpg", "A Chile Nativo group below Los Cuernos", "Photo: Chile Nativo", "A group of hikers pose on a rock below the Cuernos del Paine"], ["op_cn_7.jpg", "Riverside Camp from above", "Photo: Chile Nativo", "Aerial view of round tents and boardwalks beside the Serrano River"], ["op_cn_8.jpg", "A tent at Riverside Camp", "Photo: Chile Nativo", "A bell tent at dusk with the Paine Massif on the horizon"], ["op_cn_9.jpg", "The common tent", "Photo: Chile Nativo", "Dining table and sofas inside the common tent"], ["op_cn_10.jpg", "Boardwalks between the tents", "Photo: Chile Nativo", "Bell tents on timber decks joined by boardwalks"]], "film": ["op_cn_film", "Riverside Camp on the Serrano River. Film: Chile Nativo"]}, "ice": {"season": "2027", "deps": [["2027-05-26", "2027-06-02"], ["2027-06-03", "2027-06-10"]], "depNote": "SeilNorge may publish 2028 departures later.", "galTitle": "SeilNorge ski and sail", "galNote": "These photos and the film come from SeilNorge ski and sail trips on the Norwegian coast. They show how the trips run. The Svalbard trip sails from Longyearbyen.", "gal": [["op_sn_1.jpg", "At anchor below the peaks", "Photo: SeilNorge", "A sailing yacht at anchor on still water below snow-covered mountains"], ["op_sn_2.jpg", "Skinning up from the fjord", "Photo: Mats Grimseth", "A ski tourer climbs a snow slope above a fjord"], ["op_sn_3.jpg", "Under sail between ski days", "Photo: SeilNorge", "Crew in foul-weather gear in the cockpit of a yacht under sail"], ["op_sn_4.jpg", "On the summit ridge", "Photo: Felix Dyrssen", "A skier stands on a narrow snow summit in bright sun"], ["op_sn_5.jpg", "The skin track", "Photo: Mads Mehus", "A line of ski tourers climbs a snowfield below rock towers"], ["op_sn_6.jpg", "Back at the boat", "Photo: Mads Mehus", "A person dives from the bow of a yacht into a fjord"], ["op_sn_7.jpg", "Landing on the beach", "Photo: SeilNorge", "A group in ski clothing gathers on a beach beside a dinghy"], ["op_sn_8.jpg", "A SeilNorge yacht on flat water", "Photo: Mads Mehus", "A red sailing yacht reflected in calm water"]], "film": ["op_sn_film", "SeilNorge ski and sail, Lofoten, 2024. Film: B4Experience"]}};
   var TRIPS = [{"id": "surf", "name": "Surfing", "type": "Local trip", "tier": "local", "len": "1 day", "op": "32 North", "line": "Surf days on the San Diego coast.", "cat": "Sea", "start": "San Diego", "film": "", "bg": "background-size:333% auto;background-position:9.1% 52.3%"}, {"id": "dive", "name": "Diving", "type": "Local trip", "tier": "local", "len": "1 day", "op": "32 North", "line": "Dive days off San Diego.", "cat": "Sea", "start": "San Diego", "film": "", "bg": "background-size:600% auto;background-position:24.1% 40.5%"}, {"id": "paddle", "name": "Sea kayaking", "type": "Local trip", "tier": "local", "len": "1 day", "op": "32 North", "line": "Paddle days along the San Diego coast.", "cat": "Sea", "start": "San Diego", "film": "", "bg": "background-size:280% auto;background-position:40.5% 36.2%"}, {"id": "rock", "name": "Rock climbing", "type": "Local trip", "tier": "local", "len": "1 to 2 days", "op": "32 North", "line": "One or two days on local rock.", "cat": "Land", "start": "San Diego", "film": "rock", "bg": "background-size:499% auto;background-position:59.2% 31.9%"}, {"id": "trail", "name": "Backpacking", "type": "Local trip", "tier": "local", "len": "Weekend", "op": "32 North", "line": "A weekend route on foot.", "cat": "Land", "start": "San Diego", "film": "", "bg": "background-size:236% auto;background-position:65.0% 75.1%"}, {"id": "bike", "name": "Mountain biking", "type": "Local trip", "tier": "local", "len": "1 day", "op": "32 North", "line": "Trail rides in San Diego County.", "cat": "Land", "start": "San Diego", "film": "", "bg": "background-size:444% auto;background-position:75.2% 49.4%"}, {"id": "sea", "name": "Offshore days", "type": "Local trip", "tier": "local", "len": "1 day", "op": "32 North", "line": "A full day offshore with a USCG 100-Ton Master at the helm.", "cat": "Sea", "start": "San Diego", "film": "", "bg": "background-size:373% auto;background-position:77.0% 23.3%"}, {"id": "everest", "name": "Everest Base Camp trek", "type": "32 North expedition", "tier": "exp", "len": "14 days", "op": "32 North with Mountain Kick, Kathmandu", "line": "A 14-day trek to Everest Base Camp in Nepal.", "cat": "Snow", "start": "Kathmandu, Nepal", "film": "peaks", "bg": "background-size:600% auto;background-position:95.5% 44.6%", "partner": "Mountain Kick", "facts": "Mountain Kick holds Nepal tourism licence no. 2189 and is a member of TAAN and NMA. Its guides hold Nepal Tourism Board trekking guide licences. Travel insurance with helicopter evacuation cover is required for every trekker."}, {"id": "kili", "name": "Kilimanjaro, Machame Route", "type": "32 North expedition", "tier": "exp", "len": "Multi-day", "op": "32 North with Dismass Kilimanjaro Experience, Tanzania", "line": "A guided climb of Kilimanjaro by the Machame Route.", "cat": "Land", "start": "Tanzania", "film": "", "bg": "background-size:236% auto;background-position:65.0% 75.1%", "partner": "Dismass Kilimanjaro Experience", "facts": "Dismass Kilimanjaro Experience is a member of the Tanzania Association of Tour Operators and holds a Tanzanian tourism licence. Its guides are certified Wilderness First Responders, and climbs carry oxygen, pulse oximeters and a satellite phone. Zanzibar and safari extensions can be added."}, {"id": "pack", "name": "Patagonia W Trek", "type": "32 North expedition", "tier": "exp", "len": "5 days", "op": "32 North with Chile Nativo, Puerto Natales", "line": "Five guided days in Torres del Paine: the French Valley, Grey Glacier and the base of the Towers. $2,800 per person for groups of two to eight.", "cat": "Land", "start": "Puerto Natales, Chile", "film": "trail", "bg": "background-size:236% auto;background-position:65.0% 75.1%", "partner": "Chile Nativo", "facts": "Chile Nativo is a local operator and outfitter in Puerto Natales. Groups are one to eight guests with one guide for every six. Each night is spent in a private tent at its Riverside Camp on the Serrano River. The price is for the 2026 to 2027 season."}, {"id": "costa", "name": "Costa Rica surfing", "type": "32 North expedition", "tier": "exp", "len": "Custom package", "op": "32 North with Safari Surf School, Nosara", "line": "A custom surf package in Nosara, Costa Rica. $2,500 to $4,500 per person.", "cat": "Sea", "start": "Nosara, Costa Rica", "film": "surf", "bg": "background-size:333% auto;background-position:9.1% 52.3%", "partner": "Safari Surf School", "facts": "Safari Surf School is a licensed travel agency. Its instructors are ISA Level 1 or 2 surf coaches with water rescue certification. Each package is built around your dates, lodging and surf level."}, {"id": "ski", "name": "British Columbia cat skiing", "type": "32 North expedition", "tier": "exp", "len": "Multi-day", "op": "32 North with Skeena Cat Skiing", "line": "Cat skiing in British Columbia with certified ski guides.", "cat": "Snow", "start": "British Columbia, Canada", "film": "", "bg": "background-size:600% auto;background-position:85.9% 45.6%", "partner": "Skeena Cat Skiing", "facts": "Skeena Cat Skiing is accredited by HeliCat Canada and holds a 30-year Licence of Occupation from the Province of British Columbia. Its guides are CSGA or ACMG certified with Canadian Avalanche Association training."}, {"id": "ice", "name": "Svalbard ski and sail", "type": "32 North expedition", "tier": "exp", "len": "8 days", "op": "32 North with SeilNorge, Norway", "line": "Eight days of skiing and sailing in Svalbard aboard the vessel Goxsheim.", "cat": "Snow", "start": "Longyearbyen, Svalbard", "film": "ice", "bg": "background-size:600% auto;background-position:95.5% 44.6%", "partner": "SeilNorge", "facts": "SeilNorge has operated sailing expeditions for more than 15 years and works only with certified guides. The trip runs aboard its vessel Goxsheim."}], byId = {}; TRIPS.forEach(function(t){ byId[t.id] = t; });
   var EMAIL = '32northexp@gmail.com';
 
   /* trip tiles */
   function tile(t){
-    var media = '<img src="' + t.id + '_m.jpg" alt="" loading="lazy">';
+    var media = '<img src="' + ((TX[t.id] && TX[t.id].card) || t.id + '_m.jpg') + '" alt="" loading="lazy">';
     return '<article class="card" data-tier="' + t.tier + '" data-cat="' + t.cat + '"><a class="ph" href="#/trip/' + t.id + '" style="' + t.bg + '" aria-label="' + t.name + '">' + media + '</a>' +
       '<p class="type ' + t.tier + '">' + t.type + '</p><h3><a href="#/trip/' + t.id + '">' + t.name + '</a></h3><p class="line">' + t.line + '</p>' +
       '<p class="meta">' + t.len + '  /  ' + (t.op === '32 North' ? 'Run by 32 North' : 'Booked with 32 North') + '</p>' +
@@ -2117,6 +2153,48 @@ window.scrollTo(0, 0);
   var top = $('top'), hero = $('hero'), view = 'home';
   function onScroll(){ top.classList.toggle('solid', view !== 'home' || window.scrollY > hero.offsetHeight - 50); $('stick').classList.toggle('on', view === 'trip' && window.scrollY > 320); }
   window.addEventListener('scroll', onScroll, {passive: true});
+
+  function txDate(a, b){
+    var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], x = a.split('-'), y = b.split('-');
+    return (+x[2]) + ' ' + M[+x[1] - 1] + (x[0] !== y[0] ? ' ' + x[0] : '') + ' to ' + (+y[2]) + ' ' + M[+y[1] - 1] + ' ' + y[0];
+  }
+  function txEsc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function showExtra(t){
+    var x = TX[t.id], box = $('t-extra'), g = $('t-group'), d = $('t-dates'), pr = $('t-price');
+    g.textContent = (x && x.group) || 'Small group'; pr.textContent = (x && x.price) || 'Sent with dates'; d.textContent = 'Being scheduled';
+    box.innerHTML = ''; if (!x) return;
+    var today = new Date().toISOString().slice(0, 10), deps = (x.deps || []).filter(function(p){ return p[0] > today; }), o = '';
+    if (deps.length) d.textContent = deps.length + (deps.length === 1 ? ' departure' : ' departures') + ', ' + x.season;
+    if (x.gal){
+      o += '<section class="tx"><div class="wrap"><h2>' + txEsc(x.galTitle) + '</h2>' + (x.galNote ? '<p class="lede">' + txEsc(x.galNote) + '</p>' : '') + '<div class="tx-gal">';
+      x.gal.forEach(function(p){ o += '<figure><a href="' + p[0] + '" target="_blank" rel="noopener"><img src="' + p[0] + '" alt="' + txEsc(p[3]) + '" loading="lazy"></a><figcaption><b>' + txEsc(p[1]) + '</b><span>' + txEsc(p[2]) + '</span></figcaption></figure>'; });
+      o += '</div>';
+      if (x.film) o += '<figure class="tx-film"><video controls muted playsinline preload="none" poster="' + x.film[0] + '_p.jpg" src="' + x.film[0] + '.mp4"></video><figcaption><span>' + txEsc(x.film[1]) + '. No sound.</span></figcaption></figure>';
+      o += '</div></section>';
+    }
+    if (x.days || deps.length || x.std){
+      o += '<section class="tx"><div class="wrap tx-two">';
+      if (x.days){
+        o += '<div><h2>Day by day</h2><ol class="tx-days">';
+        x.days.forEach(function(p, i){ o += '<li><b>Day ' + (i + 1) + '</b><div><h3>' + txEsc(p[0]) + '</h3><p>' + txEsc(p[1]) + '</p></div></li>'; });
+        o += '</ol>' + (x.dayNote ? '<p class="note">' + txEsc(x.dayNote) + '</p>' : '') + '</div>';
+      }
+      o += '<div>';
+      if (deps.length){
+        o += '<h2>Departures</h2><ul class="tx-deps">';
+        deps.forEach(function(p){ o += '<li><a href="#/book/' + t.id + '">' + txDate(p[0], p[1]) + '</a></li>'; });
+        o += '</ul><p class="note">' + (x.priceNote ? txEsc(x.priceNote) + ' ' : '') + txEsc(x.depNote || '') + '</p>';
+      }
+      if (x.std){
+        o += '<h3 class="sub">Guide standards</h3><p>' + txEsc(x.stdLead) + '</p><ul class="checks">';
+        x.std.forEach(function(s){ o += '<li>' + txEsc(s) + '</li>'; });
+        o += '</ul>' + (x.stdNote ? '<p class="note" style="margin-top:14px">' + txEsc(x.stdNote) + '</p>' : '');
+      }
+      if (x.notice) o += '<p class="tx-notice">' + txEsc(x.notice) + '</p>';
+      o += '</div></div></section>';
+    }
+    box.innerHTML = o;
+  }
   function showTrip(id){
     var t = byId[id]; if (!t) return false;
     $('t-type').textContent = t.type; $('t-type2').textContent = t.type; $('t-name').textContent = t.name; $('t-line').textContent = t.line;
@@ -2128,8 +2206,11 @@ window.scrollTo(0, 0);
     showMap(t);
     $('t-who').innerHTML = t.op === '32 North' ? (t.id === 'sea' ? '32 North runs this trip under a USCG 100-Ton Master.' : '32 North runs this trip.') : (t.stage ? 'We are in discussion with ' + t.partner + ' about running this trip. Nothing is agreed yet. Request dates and we will tell you where it stands.' : t.partner ? '32 North plans and books this trip. ' + t.partner + ' runs it on the ground. ' + t.facts + ' We are completing our <a href="#/partners">partner checks</a> with them.' : '32 North plans and books this trip. A vetted local ground team guides it, and it has to pass our <a href="#/partners">partner standards</a> before we name it.');
     var th = $('t-hero'); th.innerHTML = '';
-    if (t.film){ th.style.cssText = 'background-image:url(' + t.film + '_p.jpg)'; var v = document.createElement('video'); v.src = t.film + '.mp4'; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !reduce; v.poster = t.film + '_p.jpg'; th.appendChild(v); }
+    var hx = TX[t.id] && TX[t.id].hero;
+    if (hx){ th.style.cssText = 'background-image:url(' + hx[0] + ')'; var hc = document.createElement('span'); hc.className = 'tx-credit'; hc.textContent = hx[1]; th.appendChild(hc); }
+    else if (t.film){ th.style.cssText = 'background-image:url(' + t.film + '_p.jpg)'; var v = document.createElement('video'); v.src = t.film + '.mp4'; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !reduce; v.poster = t.film + '_p.jpg'; th.appendChild(v); }
     else { th.style.cssText = 'background-image:url(' + t.id + '.jpg)'; }
+    showExtra(t);
     fill(document.querySelector('[data-grid="more"]'), TRIPS.filter(function(x){ return x.id !== id; }).slice(0, 3));
     var pwm = {trail: 'Level 1', pack: 'Level 3', everest: 'the expedition'}, pwe = $('t-pw'); if (pwe){ pwe.hidden = !pwm[t.id]; if (pwm[t.id]) pwe.innerHTML = 'This trip is ' + pwm[t.id] + ' of the <a href="#/pathways">Mountain pathway</a>. A guide sign-off adds it to your logbook.'; }
     document.title = t.name + ' | 32 North Expeditions';

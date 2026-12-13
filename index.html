@@ -1252,6 +1252,38 @@ html body .view .e5-m b{display:block;margin-top:28px;font:600 clamp(34px,4vw,58
 @media (max-width:760px){.e5-imp-top,.e5-two{grid-template-columns:1fr}.e5-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.e5-nums div:nth-child(odd){padding-left:0;border-left:0}.e5-nums div:nth-child(4){padding-left:clamp(10px,1.2vw,18px);border-left:1px solid #2a2a2c}.e5-tagline{display:none}.e5-htx{bottom:40px}.e5-m{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.e5-vid{display:none}.e5-hero{background:#06090c url(hero55_p.jpg) center/cover}}
 </style>
+<style id="v56">
+/* v56: counter placeholder, globe */
+#roomhero{display:none!important}
+.e5-nums b.e5-ph{width:clamp(34px,3.6vw,56px);height:clamp(40px,5vw,76px);position:relative}
+.e5-nums b.e5-ph::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#55534e;border-radius:2px}
+html body .view section.e6{position:relative;padding:0;background:#000;color:#fff;overflow:hidden;height:min(92vh,880px);min-height:560px}
+.e6-stage{position:absolute;inset:0;cursor:grab}
+.e6-stage:active{cursor:grabbing}
+.e6-stage canvas{display:block;outline:0}
+.e6-ui{position:absolute;left:var(--gutter);top:clamp(28px,5vw,64px);width:min(360px,calc(100% - 2*var(--gutter)));pointer-events:none}
+.e6-ui > *{pointer-events:auto}
+html body .view .e6 h2{margin:0;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.7)}
+.e6-ui p{margin-top:10px;color:#cfd6df;font-size:16px;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.e6-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.e6-list button{appearance:none;border:1px solid rgba(255,255,255,.3);background:rgba(8,10,14,.55);color:#fff;font:500 14px var(--body);padding:8px 13px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.e6-list button:hover{border-color:#fff}
+.e6-list button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.e6-list button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#fff;vertical-align:1px}
+.e6-list button.new i,.e6-list button.home i{background:#e8501a}
+.e6-card{position:absolute;right:var(--gutter);bottom:clamp(22px,4vw,48px);width:min(330px,calc(100% - 2*var(--gutter)));padding:18px 20px;border-radius:16px;background:rgba(10,12,16,.72);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.e6-card[hidden]{display:none}
+.e6-card b{display:block;font:600 26px/1.05 var(--head)}
+.e6-card span{display:block;margin-top:6px;color:#cfd6df;font-size:15px}
+.e6-card i{display:inline-block;margin-top:12px;font-style:normal;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.e6-card:hover i{color:#e8501a}
+.e6-pin{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:2px solid #000;box-shadow:0 0 0 2px rgba(255,255,255,.55);cursor:pointer;pointer-events:auto;transition:opacity .2s,transform .2s;padding:0}
+.e6-pin.new,.e6-pin.home{background:#e8501a;box-shadow:0 0 0 2px rgba(232,80,26,.6)}
+.e6-pin.home{width:20px;height:20px;margin:-10px 0 0 -10px}
+.e6-pin:hover,.e6-pin.on{transform:scale(1.35)}
+.e6-nogl .e6-stage{background:#000 url(g_sky.jpg) center/cover}
+@media (max-width:760px){html body .view section.e6{height:auto;min-height:0;display:flex;flex-direction:column}.e6-stage{position:relative;inset:auto;height:62vh;order:2;margin-top:6px}.e6-ui{position:relative;left:auto;top:auto;width:auto;padding:28px var(--gutter) 0;order:1}.e6-card{position:relative;right:auto;bottom:auto;width:auto;margin:10px var(--gutter) 24px;order:3}.e6-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.e6-list button{flex:none}}
+</style>
 </head>
 <body>
 
@@ -1296,7 +1328,7 @@ html body .view .e5-m b{display:block;margin-top:28px;font:600 clamp(34px,4vw,58
   <section class="e5-imp"><div class="wrap">
     <div class="e5-imp-top">
       <h2>What our trips have done</h2>
-      <p>Nothing yet. The first trips run in 2027, so every number here starts at zero. We update each one after a trip, from the trip log and the partner’s receipts.</p>
+      <p>The first trips run in 2027. Each number goes up here after a trip, taken from the trip log and the partner’s receipts.</p>
     </div>
     <div class="e5-nums" data-impact></div>
     <p class="e5-imp-foot"><span data-impact-asof></span><a href="#/conservation">How we count</a></p>
@@ -1327,6 +1359,16 @@ html body .view .e5-m b{display:block;margin-top:28px;font:600 clamp(34px,4vw,58
       <div class="headrow"><div><h2>New for 2027</h2></div><a class="btn ghost" href="#/trips/new">See all six</a></div>
       <div class="grid" data-grid="new"></div>
     </div>
+  </section>
+
+  <section class="e6" id="e6">
+    <div class="e6-stage" id="e6-globe" aria-hidden="true"></div>
+    <div class="e6-ui">
+      <h2>Where we go</h2>
+      <p>Drag the globe to turn it. Pick a place to see its trip.</p>
+      <div class="e6-list" id="e6-list"></div>
+    </div>
+    <a class="e6-card" id="e6-card" href="#/trips" hidden><b></b><span></span><i>Open trip</i></a>
   </section>
 
   <div class="hero" id="roomhero">
@@ -1505,7 +1547,7 @@ html body .view .e5-m b{display:block;margin-top:28px;font:600 clamp(34px,4vw,58
     <section class="e5-imp"><div class="wrap">
       <div class="e5-imp-top">
         <h2>The count so far</h2>
-        <p>The first trips run in 2027, so every number starts at zero. We would sooner show a zero than a figure we cannot back up.</p>
+        <p>The first trips run in 2027. We post each number once there is a trip log or a receipt behind it.</p>
       </div>
       <div class="e5-nums" data-impact></div>
       <p class="e5-imp-foot"><span data-impact-asof></span></p>
@@ -2533,7 +2575,7 @@ window.scrollTo(0, 0);
   window.addEventListener('resize', size);
   function frame(){
     requestAnimationFrame(frame);
-    var rr = room.getBoundingClientRect(); if (view !== 'home' || rr.bottom < 0 || rr.top > window.innerHeight) return;
+    var rr = room.getBoundingClientRect(); if (view !== 'home' || room.offsetParent === null || rr.bottom < 0 || rr.top > window.innerHeight) return;
     px += (tx - px) * .06; py += (ty - py) * .06;
     var vw = room.clientWidth, vh = room.clientHeight, k = reduce ? 0 : 1;
     inner.style.transform = 'translate3d(' + ((vw - w) / 2 + pan).toFixed(1) + 'px,' + ((vh - h) / 2).toFixed(1) + 'px,0) rotateY(' + (px * 2.2 * k).toFixed(2) + 'deg) rotateX(' + (-py * 1.4 * k).toFixed(2) + 'deg) scale(' + (1 + .012 * k) + ')';
@@ -3000,12 +3042,61 @@ window.scrollTo(0, 0);
 <script>
 /* v55 impact counters. Edit the numbers here after each trip. */
 (function(){
-  var IMPACT = {asOf: 'December 2026', rows: [[0, 'Guests on trips'], [0, 'Dollars to conservation partners', '$'], [0, 'Hours of field work'], [0, 'Kilograms of debris removed'], [0, 'Skills signed off'], [0, 'Tonnes of CO2e measured']]};
-  var html = IMPACT.rows.map(function(r){ return '<div><b>' + (r[2] || '') + r[0].toLocaleString('en-US') + '</b><span>' + r[1] + '</span></div>'; }).join('');
+  var IMPACT = {asOf: '', rows: [[null, 'Guests on trips'], [null, 'Dollars to conservation partners', '$'], [null, 'Hours of field work'], [null, 'Kilograms of debris removed'], [null, 'Skills signed off'], [null, 'Tonnes of CO2e measured']]};
+  var html = IMPACT.rows.map(function(r){ return '<div>' + (r[0] === null ? '<b class="e5-ph" role="img" aria-label="Not counted yet"></b>' : '<b>' + (r[2] || '') + r[0].toLocaleString('en-US') + '</b>') + '<span>' + r[1] + '</span></div>'; }).join('');
   [].forEach.call(document.querySelectorAll('[data-impact]'), function(el){ el.innerHTML = html; });
-  [].forEach.call(document.querySelectorAll('[data-impact-asof]'), function(el){ el.textContent = 'Counted to ' + IMPACT.asOf + '. First trips: 2027.'; });
+  [].forEach.call(document.querySelectorAll('[data-impact-asof]'), function(el){ el.textContent = IMPACT.asOf ? 'Counted to ' + IMPACT.asOf + '.' : 'First count: after our first trip in 2027.'; });
   var v = document.querySelector('.e5-vid');
   if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); }
+})();
+</script>
+<script>
+/* v56 globe of trip destinations. globe.gl by Vasco Asturiano, MIT licence. Earth image: NASA Blue Marble. */
+(function(){
+  var stage = document.getElementById('e6-globe'), sec = document.getElementById('e6'), list = document.getElementById('e6-list'), card = document.getElementById('e6-card');
+  if (!stage || !sec) return;
+  var P = [{"id": "sd", "n": "San Diego", "s": "Home base and seven local trips", "lat": 32.72, "lng": -117.16, "k": "home", "href": "#/trips/local"}, {"id": "channel", "n": "Channel Islands", "s": "Channel Islands sail", "lat": 34.0, "lng": -119.77, "k": "new", "href": "#/trip/channel"}, {"id": "tahoe", "n": "Lake Tahoe", "s": "Wakesurf and via ferrata, August 2027", "lat": 39.1, "lng": -120.04, "k": "new", "href": "#/trip/tahoe"}, {"id": "tofino", "n": "Tofino", "s": "Tofino surf week, June 1 to 6, 2027", "lat": 49.15, "lng": -125.9, "k": "new", "href": "#/trip/tofino"}, {"id": "oahu", "n": "Oahu", "s": "Oahu surf week, April 2027", "lat": 21.64, "lng": -158.05, "k": "new", "href": "#/trip/oahu"}, {"id": "nantucket", "n": "Nantucket", "s": "Sailing over the Fourth of July, 2027", "lat": 41.28, "lng": -70.1, "k": "new", "href": "#/trip/nantucket"}, {"id": "carib", "n": "Exuma Cays", "s": "Bahamas sail and dive", "lat": 24.2, "lng": -76.6, "k": "new", "href": "#/trip/carib"}, {"id": "ski", "n": "British Columbia", "s": "Cat skiing in the Skeena Mountains", "lat": 55.25, "lng": -127.6, "k": "exp", "href": "#/trip/ski"}, {"id": "costa", "n": "Nosara", "s": "Costa Rica surfing", "lat": 9.98, "lng": -85.65, "k": "exp", "href": "#/trip/costa"}, {"id": "pack", "n": "Torres del Paine", "s": "Patagonia W Trek", "lat": -51.0, "lng": -72.97, "k": "exp", "href": "#/trip/pack"}, {"id": "kili", "n": "Kilimanjaro", "s": "Machame Route", "lat": -3.067, "lng": 37.355, "k": "exp", "href": "#/trip/kili"}, {"id": "everest", "n": "Everest Base Camp", "s": "Everest Base Camp trek", "lat": 27.988, "lng": 86.925, "k": "exp", "href": "#/trip/everest"}, {"id": "ice", "n": "Svalbard", "s": "Ski and sail from Longyearbyen", "lat": 78.22, "lng": 15.63, "k": "exp", "href": "#/trip/ice"}];
+  var G = null, loading = false, picked = null, reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(d, fly){
+    picked = d.id;
+    card.hidden = false; card.href = d.href; card.querySelector('b').textContent = d.n; card.querySelector('span').textContent = d.s;
+    card.querySelector('i').textContent = d.k === 'home' ? 'See the San Diego trips' : 'Open trip';
+    [].forEach.call(list.children, function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-id') === d.id ? 'true' : 'false'); });
+    [].forEach.call(stage.querySelectorAll('.e6-pin'), function(b){ b.classList.toggle('on', b.getAttribute('data-id') === d.id); });
+    if (G){ G.controls().autoRotate = false; if (fly) G.pointOfView({lat: d.lat, lng: d.lng, altitude: 1.7}, reduce ? 0 : 1100); }
+  }
+  list.innerHTML = P.map(function(d){ return '<button type="button" class="' + d.k + '" data-id="' + d.id + '" aria-pressed="false"><i></i>' + d.n + '</button>'; }).join('');
+  list.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var d = P.filter(function(p){ return p.id === b.getAttribute('data-id'); })[0]; if (d) show(d, true); });
+  function size(){ if (G) G.width(stage.clientWidth).height(stage.clientHeight); }
+  function init(){
+    try {
+      var home = P[0];
+      G = Globe()(stage)
+        .globeImageUrl('g_earth.jpg').bumpImageUrl('g_topo.jpg').backgroundImageUrl('g_sky.jpg')
+        .atmosphereColor('#8fbfff').atmosphereAltitude(0.17)
+        .arcsData(P.slice(1).map(function(d){ return {startLat: home.lat, startLng: home.lng, endLat: d.lat, endLng: d.lng}; }))
+        .arcColor(function(){ return ['rgba(232,80,26,.95)', 'rgba(255,255,255,.5)']; })
+        .arcStroke(0.35).arcAltitudeAutoScale(0.32)
+        .arcDashLength(reduce ? 1 : 0.55).arcDashGap(reduce ? 0 : 0.2).arcDashAnimateTime(reduce ? 0 : 4200)
+        .ringsData(reduce ? [] : [home]).ringColor(function(){ return function(t){ return 'rgba(232,80,26,' + (1 - t) + ')'; }; }).ringMaxRadius(3.2).ringPropagationSpeed(1.6).ringRepeatPeriod(1500)
+        .htmlElementsData(P).htmlLat('lat').htmlLng('lng').htmlAltitude(0.012)
+        .htmlElement(function(d){ var b = document.createElement('button'); b.type = 'button'; b.className = 'e6-pin ' + d.k; b.setAttribute('data-id', d.id); b.setAttribute('aria-label', d.n + ': ' + d.s); b.title = d.n; b.onclick = function(){ show(d, true); }; return b; });
+      if (G.htmlElementVisibilityModifier) G.htmlElementVisibilityModifier(function(el, vis){ el.style.opacity = vis ? 1 : 0; el.style.pointerEvents = vis ? 'auto' : 'none'; });
+      var c = G.controls(); c.enableZoom = false; c.enablePan = false; c.autoRotate = !reduce; c.autoRotateSpeed = 0.45; c.rotateSpeed = 0.6;
+      stage.addEventListener('pointerdown', function(){ c.autoRotate = false; });
+      G.pointOfView({lat: 26, lng: -104, altitude: window.innerWidth < 760 ? 2.5 : 2.1}, 0);
+      size(); window.addEventListener('resize', size);
+    } catch (err){ sec.classList.add('e6-nogl'); G = null; }
+  }
+  function load(){
+    if (loading) return; loading = true;
+    var s = document.createElement('script'); s.src = 'globe.min.js'; s.onload = init; s.onerror = function(){ sec.classList.add('e6-nogl'); }; document.head.appendChild(s);
+  }
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (e.isIntersecting){ load(); if (G){ size(); G.resumeAnimation(); } } else if (G) G.pauseAnimation();
+    }); }, {rootMargin: '300px 0px'}).observe(sec);
+  } else load();
 })();
 </script>
 </body>

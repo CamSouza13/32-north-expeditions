@@ -1294,6 +1294,39 @@ html body .view .e6-cost h2{margin:0 0 clamp(20px,3vw,36px);color:#111}
 .e6-cost-g p{margin:0;font-size:16px;line-height:1.5;color:#3a3a3a}
 @media (max-width:1000px){.e6-cost-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.e6-cost-g{grid-template-columns:1fr}}
+html body .view section.e7-org{background:#0e0e0f;color:#ecebe6;padding:clamp(48px,7vw,96px) 0}
+html body .view .e7-org h2{margin:0 0 clamp(22px,3vw,40px);color:#fff}
+.e7-org-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #34343a}
+.e7-org-g a{display:block;padding:clamp(22px,3vw,40px) clamp(0px,3vw,44px) clamp(8px,1vw,12px) 0;color:inherit;text-decoration:none}
+.e7-org-g a + a{padding-left:clamp(20px,3vw,44px);border-left:1px solid #34343a}
+.e7-org-g span{display:block;font-size:14px;color:#a9a7a0;margin-bottom:10px}
+.e7-org-g h3{margin:0 0 12px;font:600 clamp(28px,3.6vw,52px)/1.04 var(--head);letter-spacing:-.025em;color:#fff}
+.e7-org-g p{margin:0 0 18px;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#d0cec7;max-width:44ch}
+.e7-org-g i{font-style:normal;font-weight:600;color:#fff;border-bottom:1px solid #6b6a66;padding-bottom:3px}
+.e7-org-g a:hover i,.e7-org-g a:focus-visible i{border-bottom-color:#fff}
+@media (max-width:760px){.e7-org-g{grid-template-columns:1fr}.e7-org-g a + a{padding-left:0;border-left:0;border-top:1px solid #34343a}}
+html body .view section.e7-lead{background:#fff;color:#111;padding:clamp(44px,6vw,88px) 0}
+.e7-lead .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start}
+html body .view .e7-lead h2{margin:0;color:#111;font:600 clamp(28px,3.4vw,48px)/1.08 var(--head)!important;letter-spacing:-.025em!important;text-transform:none!important}
+.e7-lead p{margin:0 0 18px;font-size:clamp(17px,1.3vw,20px);line-height:1.55;color:#2a2a2a;max-width:52ch}
+.e7-lead .btn{margin:6px 8px 0 0}
+@media (max-width:860px){.e7-lead .wrap{grid-template-columns:1fr}}
+html body .view section.e7-svc{background:#f4f3ef;color:#111;padding:clamp(44px,6vw,84px) 0}
+html body .view .e7-svc h2{margin:0 0 clamp(20px,3vw,36px);color:#111}
+.e7-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.e7-g.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.e7-g > div{background:#fff;border-radius:16px;padding:clamp(20px,2.2vw,30px)}
+.e7-g h3{margin:0 0 8px;font:600 20px/1.2 var(--head);color:#111}
+.e7-g p{margin:0;font-size:16px;line-height:1.5;color:#3a3a3a}
+html body .view section.e7-who{background:#fff;color:#111;padding:clamp(44px,6vw,84px) 0}
+html body .view .e7-who h2{margin:0 0 clamp(20px,3vw,36px);color:#111}
+.e7-who .e7-g > div{background:#f4f3ef}
+.e7-note{margin:clamp(22px,3vw,34px) 0 0;font-size:16px;line-height:1.55;color:#3a3a3a;max-width:70ch}
+@media (max-width:1000px){.e7-g,.e7-g.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.e7-g,.e7-g.three{grid-template-columns:1fr}}
+html body .view section.e6-why,html body .view section.e6-cost,html body .view section.e7-org,html body .view section.e7-lead,html body .view section.e7-svc,html body .view section.e7-who{padding-left:var(--gutter);padding-right:var(--gutter)}
+
+
 .e6-nogl .e6-stage{background:#000 url(g_sky.jpg) center/cover}
 @media (max-width:760px){html body .view section.e6{height:auto;min-height:0;display:flex;flex-direction:column}.e6-stage{position:relative;inset:auto;height:62vh;order:2;margin-top:6px}.e6-ui{position:relative;left:auto;top:auto;width:auto;padding:28px var(--gutter) 0;order:1}.e6-card{position:relative;right:auto;bottom:auto;width:auto;margin:10px var(--gutter) 24px;order:3}.e6-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.e6-list button{flex:none}}
 html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-.03em!important;white-space:nowrap}
@@ -1312,13 +1345,13 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
 </div>
 
 <header class="top" id="top">
-  <a class="logo" href="#/" aria-label="32 North Expeditions, home"><img class="m32 m32-d" src="mark32.png" alt="" width="497" height="160"><img class="m32 m32-l" src="mark32_w.png" alt="" width="497" height="160"></a>
+  <a class="logo" href="#/" aria-label="32 North, home"><img class="m32 m32-d" src="mark32.png" alt="" width="497" height="160"><img class="m32 m32-l" src="mark32_w.png" alt="" width="497" height="160"></a>
   <nav aria-label="Pages">
     <a href="#/trips">Trips</a>
     <a href="#/pathways">Pathways</a>
     <a href="#/conservation">Conservation</a>
-    <a href="#/partners">Partners</a>
     <a href="#/science">Science</a>
+    <a href="#/media">Media</a>
     <a href="#/about">About</a>
     <a href="#/faq">Questions</a>
     <a class="cta" href="#/book">Join</a>
@@ -1348,13 +1381,21 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     </div>
   </div></section>
 
+  <section class="e7-org"><div class="wrap">
+    <h2>One company, two sides</h2>
+    <div class="e7-org-g">
+      <a href="#/trips"><span>Takes no margin</span><h3>32 North Expeditions</h3><p>Group trips shared at cost. Each one gives time to research or conservation.</p><i>See the trips</i></a>
+      <a href="#/media"><span>Earns the income</span><h3>32 North Media</h3><p>Film, photography, websites and data work for brands, operators and conservation groups.</p><i>See what we make</i></a>
+    </div>
+  </div></section>
+
   <section class="e6-cost"><div class="wrap">
     <h2>How costs work</h2>
     <div class="e6-cost-g">
       <div><h3>We split the real costs</h3><p>Boat, beds, food and fuel. Everyone who goes pays the same share, organizers included. 32 North adds nothing on top.</p></div>
       <div><h3>Nobody is paid to lead</h3><p>The people running a trip are on it because they want to be. They pay their share like everyone else.</p></div>
-      <div><h3>Sponsors fund the work</h3><p>Brands and partners pay for the field work, the film and the donation. That is how 32 North is funded.</p></div>
-      <div><h3>Partner expeditions</h3><p>On trips run by an outside operator, you pay the operator’s own price, directly to them.</p></div>
+      <div><h3>Sponsors fund the work</h3><p>Brands and partners pay <a href="#/media">32 North Media</a> for the film, the field work and the donation. That income funds the company.</p></div>
+      <div><h3>Partner expeditions</h3><p>On trips run by an outside operator, you pay the operator’s own price, directly to them. Some operators pay 32 North a referral fee out of that price. You pay nothing extra.</p></div>
     </div>
   </div></section>
 
@@ -1427,7 +1468,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     <aside class="peek" id="peek" aria-hidden="true"><div class="pk-img" id="pk-img"></div><div class="pk-tx"><p class="type" id="pk-type"></p><h3 id="pk-name"></h3><p id="pk-line"></p><dl><div><dt>Length</dt><dd id="pk-len"></dd></div><div><dt>Run with</dt><dd id="pk-op"></dd></div></dl><span class="more" id="pk-go">Click to open ›</span></div></aside>
     <div class="cap">
       <div><h2 class="cap-h">The gear room</h2><p>Tap any gear to see its trip.</p></div>
-      <div class="capbtn"><a class="btn inv" href="#/trips">Browse trips</a><a class="btn line" href="#/book">Request dates</a></div>
+      <div class="capbtn"><a class="btn inv" href="#/trips">Browse trips</a><a class="btn line" href="#/book">Ask to join</a></div>
     </div>
   </div>
 
@@ -1472,10 +1513,10 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
   <section class="split">
     <div class="simg" style="background-image:url(rock.jpg)"></div>
     <div class="stx">
-      <p class="eyebrow">Before you book</p>
+      <p class="eyebrow">Before you commit</p>
       <h2>Before you commit</h2>
       <ul class="checks"><li>Your guides and ground team</li><li>The costs to be shared</li><li>The dates you can go</li><li>What experience the trip needs</li></ul>
-      <p style="margin-top:24px"><a class="btn" href="#/book">Request dates</a> <a class="btn ghost" href="#/partners">Partner standards</a></p>
+      <p style="margin-top:24px"><a class="btn" href="#/book">Ask to join</a> <a class="btn ghost" href="#/partners">Partner standards</a></p>
     </div>
   </section>
   <section class="alt">
@@ -1498,7 +1539,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
         <button type="button" data-f="Sea" aria-pressed="false">Sea</button><button type="button" data-f="Land" aria-pressed="false">Land</button><button type="button" data-f="Snow" aria-pressed="false">Snow and ice</button>
       </div>
       <div class="grid" data-grid="all"></div>
-      <p class="note">Dates for every trip are being scheduled. We send your guides and ground team in writing before you book.</p>
+      <p class="note">Dates for every trip are being scheduled. We send the organizers and ground team in writing before you commit.</p>
     </div></section>
     <a class="band" href="#/book" style="background-image:url(trail.jpg)"><span><b>Not sure which trip fits?</b><i>Ask us</i></span></a>
   </div>
@@ -1518,7 +1559,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
       </div>
       <aside class="facts">
         <dl><div><dt>Type</dt><dd id="t-type2"></dd></div><div><dt>Length</dt><dd id="t-len"></dd></div><div><dt>Run with</dt><dd id="t-op"></dd></div><div><dt>Starts in</dt><dd id="t-start"></dd></div><div><dt>Group</dt><dd id="t-group">Small group</dd></div><div><dt>Dates</dt><dd id="t-dates">Being scheduled</dd></div><div><dt id="t-price-k">Your share</dt><dd id="t-price">Split at cost</dd></div></dl>
-        <a class="btn" id="t-book" href="#/book">Request dates</a>
+        <a class="btn" id="t-book" href="#/book">Ask to join</a>
         <p class="fine">No payment is taken on this site.</p>
       </aside>
     </div></section>
@@ -1526,11 +1567,11 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     <section class="alt"><div class="wrap two">
       <div><p class="eyebrow">Where it goes</p><h2 id="m-title"></h2><p class="lede" id="m-text"></p>
         <dl class="mfacts"><div><dt>Leaves from</dt><dd id="m-from"></dd></div><div><dt id="m-dk"></dt><dd id="m-dv"></dd></div></dl>
-        <p style="margin-top:22px"><a class="btn" id="m-book" href="#/book">Request dates</a></p></div>
+        <p style="margin-top:22px"><a class="btn" id="m-book" href="#/book">Ask to join</a></p></div>
       <figure class="map" id="map"></figure>
     </div></section>
     <section><div class="wrap"><div class="pn"><a id="t-prev" href="#/trips"></a><a id="t-next" href="#/trips"></a></div><p class="eyebrow" style="margin-top:48px">More trips</p><div class="grid" data-grid="more"></div></div></section>
-    <div class="stickbar" id="stick"><span><b id="s-name"></b><i id="s-meta"></i></span><a class="btn" id="s-book" href="#/book">Request dates</a></div>
+    <div class="stickbar" id="stick"><span><b id="s-name"></b><i id="s-meta"></i></span><a class="btn" id="s-book" href="#/book">Ask to join</a></div>
   </div>
 
   <div class="view" data-view="book">
@@ -1592,7 +1633,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
         <tr><td>Research projects supported</td><td>Projects that received data, field hours or funding from a trip, each named in the field report</td></tr>
         <tr><td>Dollars to conservation partners</td><td>The partner’s receipt for each donation</td></tr>
         <tr><td>Hours of field work</td><td>The trip log, counted per guest</td></tr>
-        <tr><td>Guests on trips</td><td>The signed trip manifest</td></tr>
+        <tr><td>People on trips</td><td>The signed trip manifest</td></tr>
         <tr><td>Kilograms of debris removed</td><td>Weighed on the day and logged with the partner</td></tr>
       </tbody></table></div>
       <p class="note">Travel has a footprint, and group trips do not erase it. The saving we count is the difference between travelling together and each guest making the same trip alone. We publish each trip’s full footprint next to it.</p>
@@ -1609,7 +1650,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     <div class="phead" style="background-image:url(rock.jpg)"><div class="wrap"><p>Partners</p><h1>Partner standards</h1></div></div>
     <section><div class="wrap">
       
-      <p class="lede">32 North runs its local trips and books international expeditions that other operators run. An operator has to pass every check below before we list it or send it a guest.</p>
+      <p class="lede">32 North organizes its own trips at cost and refers people to international expeditions that other operators run. An operator has to pass every check below before we list it or send it a guest.</p>
       <div class="checkgrid">
         <div><b>1</b><h3>Licence and permits</h3><p>The operator holds the licences and land or water permits its trips require where it runs them.</p></div>
         <div><b>2</b><h3>Insurance</h3><p>We keep a current certificate of the operator's liability insurance on file.</p></div>
@@ -1714,15 +1755,55 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
       <div class="player"><video id="pl" controls playsinline preload="metadata" poster="peaks_p.jpg" src="peaks.mp4"></video><p id="pl-cap">Alpine</p></div>
       <div class="reel" id="reel"></div>
       <p class="note">Stock footage from Mixkit and Pexels, stock photos from Unsplash. They show the kind of terrain, not 32 North trips.</p>
-      <p style="margin-top:28px"><a class="btn" href="#/trips">Browse trips</a> <a class="btn ghost" href="#/book">Request dates</a></p>
+      <p style="margin-top:28px"><a class="btn" href="#/trips">Browse trips</a> <a class="btn ghost" href="#/book">Ask to join</a></p>
     </div></section>
+  </div>
+
+  <div class="view" data-view="media">
+    <div class="phead" style="background-image:url(peaks.jpg)"><div class="wrap"><p>Media</p><h1>32 North Media</h1></div></div>
+    <section class="e7-lead"><div class="wrap">
+      <h2>Film, photography, websites and data work for the outdoor and ocean world.</h2>
+      <div>
+        <p>32 North Media is the paid side of 32 North. Brands, operators and conservation groups hire it. Its income funds the company, so the trips stay at cost.</p>
+        <p><a class="btn" href="https://calendar.app.google/R5NTQZyn5gSPKeSa6" target="_blank" rel="noopener">Book a call</a><a class="btn ghost" href="mailto:32northexp@gmail.com?subject=32%20North%20Media">Email us</a></p>
+      </div>
+    </div></section>
+    <section class="e7-svc"><div class="wrap">
+      <h2>What we make</h2>
+      <div class="e7-g">
+        <div><h3>Film</h3><p>Short films shot in the field and cut for web and social.</p></div>
+        <div><h3>Photography</h3><p>Stills of your product, place or project, licensed for your use.</p></div>
+        <div><h3>Websites</h3><p>Sites for operators, lodges and conservation groups. We built this one.</p></div>
+        <div><h3>Data and analysis</h3><p>Booking, survey and monitoring data, cleaned, analyzed and written up.</p></div>
+      </div>
+    </div></section>
+    <section class="e7-who"><div class="wrap">
+      <h2>Who hires us</h2>
+      <div class="e7-g three">
+        <div><h3>Gear and outdoor brands</h3><p>Sponsor a trip. Your product is used in the field and filmed there.</p></div>
+        <div><h3>Operators and lodges</h3><p>Commission a film, a photo set, a website or a look at your booking data.</p></div>
+        <div><h3>Conservation and research groups</h3><p>Get your field work filmed, photographed and reported for funders.</p></div>
+      </div>
+    </div></section>
+    <section class="alt"><div class="wrap">
+      <h2>How a sponsored trip works</h2>
+      <div class="steps">
+        <div><b>1</b><h3>Brief</h3><p>Tell us the product, the place or the cause. We match it to a trip and a conservation partner.</p></div>
+        <div><b>2</b><h3>Trip</h3><p>We film and photograph on the trip. The crew does the field work.</p></div>
+        <div><b>3</b><h3>Delivery</h3><p>You receive the film, the photos and a short report of the work done.</p></div>
+      </div>
+      <p class="e7-note">A sponsor pays 32 North Media for the media work and the donation. The people on the trip still split its costs among themselves.</p>
+      <p class="e7-note">32 North Media is new. We quote each project in writing before work starts.</p>
+    </div></section>
+    <a class="band" href="https://calendar.app.google/R5NTQZyn5gSPKeSa6" target="_blank" rel="noopener" style="background-image:url(sea.jpg)"><span><b>Have a project or a product for the field?</b><i>Book a call</i></span></a>
   </div>
 
   <div class="view" data-view="about">
     <div class="phead" style="background-image:url(sea.jpg)"><div class="wrap"><p>About</p><h1>About 32 North</h1></div></div>
     <section><div class="wrap two">
       <div>
-        <p class="lede">32 North is based in San Diego. It runs its San Diego trips itself and takes guests abroad with vetted ground teams.</p>
+        <p class="lede">32 North is based in San Diego and has two sides. <a href="#/trips">32 North Expeditions</a> organizes group trips and splits the real costs among everyone who goes. It also points people to expeditions run by vetted operators abroad.</p>
+        <p class="lede"><a href="#/media">32 North Media</a> does paid film, photography, web and data work. That income funds the company, so the trips stay at cost.</p>
         <p class="lede">Every trip does one of two jobs. A Pathways trip teaches a skill and signs it off. A Conservation trip pairs a brand with a conservation group and sends the group a donation, field work and a film.</p>
         <p class="lede">Other outdoor companies build around sponsored athletes. 32 North builds around field scientists who also sail, climb and ski. They plan each trip.</p></div>
       <div>
@@ -1733,11 +1814,11 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     <section class="alt"><div class="wrap">
       <p class="eyebrow">How it works</p><h2>How it works</h2>
       <div class="steps">
-        <div><b>1</b><h3>Request</h3><p>Choose a trip and send us your group size and preferred season.</p></div>
-        <div><b>2</b><h3>Confirm</h3><p>We reply with dates, the price and your ground team. You decide whether to book.</p></div>
+        <div><b>1</b><h3>Ask</h3><p>Choose a trip and send us your group size and preferred season.</p></div>
+        <div><b>2</b><h3>See the costs</h3><p>We reply with dates, the real quotes and who is organizing. You decide whether to commit.</p></div>
         <div><b>3</b><h3>Prepare</h3><p>You receive a kit list and a briefing before departure.</p></div>
       </div>
-      <p style="margin-top:36px"><a class="btn" href="#/book">Request dates</a> <a class="btn ghost" href="#/trips">Browse trips</a></p>
+      <p style="margin-top:36px"><a class="btn" href="#/book">Ask to join</a> <a class="btn ghost" href="#/trips">Browse trips</a></p>
     </div></section>
     <a class="band" href="mailto:32northexp@gmail.com?subject=Joining%20the%2032%20North%20team" style="background-image:url(sea.jpg)"><span><b>Field scientist with boat, climbing or ski experience?</b><i>Join the team</i></span></a>
   </div>
@@ -1750,7 +1831,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
       <p class="lede">Start anywhere your experience allows. If you already hold a recognised certificate or have done the equivalent, tell us and you enter at that level.</p>
       <nav class="pz-jump" aria-label="Pathways"><a href="#pw-mountain" data-jump="pw-mountain">Mountain</a><a href="#pw-snow" data-jump="pw-snow">Snow</a><a href="#pw-vessel" data-jump="pw-vessel">Vessel</a><a href="#pw-water" data-jump="pw-water">Water</a><a href="#pw-rock" data-jump="pw-rock">Rock</a><a href="#pw-science" data-jump="pw-science">Science</a></nav>
     </div></section>
-<section class="pz" id="pw-mountain"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_trail.jpg" data-src="trail.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_s_tent.jpg" data-src="s_tent.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_s_fire.jpg" data-src="s_fire.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_s_ridge.jpg" data-src="s_ridge.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Mountain</h2><p>From a day on a San Diego trail to Everest Base Camp.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Trail day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Carry a loaded pack for a full day on trail and finish with something left.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/trip/trail">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Sierra trek</h3><p class="pz-wh">Eastern Sierra. A long weekend.</p><p class="pz-sk">Sleep out at altitude, carry everything you need, and walk again the next morning.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>Patagonia W Trek</h3><p class="pz-wh">Torres del Paine. 5 days.</p><p class="pz-sk">Five days on foot, back to back, in weather that changes by the hour.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/trip/pack">See the trip</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Everest Base Camp</h3><p class="pz-wh">Nepal. Bearing 337° from San Diego.</p><p class="pz-sk">Two weeks at altitude. Everything before this was practice for it.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/trip/everest">See the expedition</a></div></div><ol class="pz-rail"><li><i>1</i><span>Trail day</span></li><li><i>2</i><span>Sierra trek</span></li><li><i>3</i><span>Patagonia W Trek</span></li><li><i>↑</i><span>Everest Base Camp</span></li></ol></div></section><section class="pz alt" id="pw-snow"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_snow1.jpg" data-src="c_snow1.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_snow2.jpg" data-src="c_snow2.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_snow3.jpg" data-src="c_snow3.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_ice.jpg" data-src="ice.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Snow</h2><p>From reading a snowpack to skiing off a boat in the Arctic.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Avalanche course</h3><p class="pz-wh">On snow, with an instructor.</p><p class="pz-sk">Read the snowpack, carry the rescue gear, and know how to use it.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Backcountry day</h3><p class="pz-wh">Guided. One day.</p><p class="pz-sk">Skin up, transition at the top, and ski down under your own power.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>British Columbia cat skiing</h3><p class="pz-wh">Skeena Mountains, British Columbia.</p><p class="pz-sk">Deep snow, run after run, for days in a row.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/trip/ski">See the trip</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Svalbard ski and sail</h3><p class="pz-wh">Spitsbergen. 8 days. Bearing 009° from San Diego.</p><p class="pz-sk">Sail to the slope, ski it, and sleep on the boat.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/trip/ice">See the expedition</a></div></div><ol class="pz-rail"><li><i>1</i><span>Avalanche course</span></li><li><i>2</i><span>Backcountry day</span></li><li><i>3</i><span>British Columbia cat skiing</span></li><li><i>↑</i><span>Svalbard ski and sail</span></li></ol></div></section><section class="pz" id="pw-vessel"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_sea.jpg" data-src="sea.mp4"></video></div><div class="pz-sc"><img src="sea.jpg" alt="" loading="lazy"></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_ves2.jpg" data-src="c_ves2.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_ice.jpg" data-src="ice.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Vessel</h2><p>From standing your first watch to crewing in the high Arctic.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Offshore day as crew</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Stand a watch, handle lines, and steer a compass course.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/trip/sea">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Catalina crossing</h3><p class="pz-wh">San Diego to Catalina Island.</p><p class="pz-sk">Plan a passage, make it, and anchor at the other end.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>A week living aboard</h3><p class="pz-wh">Seven days on a moving boat.</p><p class="pz-sk">Sleep, cook, navigate and keep the boat running as crew.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Svalbard ski and sail</h3><p class="pz-wh">Spitsbergen. 8 days. Bearing 009° from San Diego.</p><p class="pz-sk">Crew a sailing vessel among glaciers and sea ice.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/trip/ice">See the expedition</a></div></div><ol class="pz-rail"><li><i>1</i><span>Offshore day as crew</span></li><li><i>2</i><span>Catalina crossing</span></li><li><i>3</i><span>A week living aboard</span></li><li><i>↑</i><span>Svalbard ski and sail</span></li></ol></div></section><section class="pz alt" id="pw-water"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_wat1.jpg" data-src="c_wat1.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_dive.jpg" data-src="dive.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_wat2.jpg" data-src="c_wat2.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_surf.jpg" data-src="surf.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Water</h2><p>From your first wave to a surf week on the Nosara coast.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Surf day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Paddle out, read the break, and catch a wave on your own.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/trip/surf">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Dive day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Descend into the kelp forest with a guide beside you.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/trip/dive">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>Baja surf and camp</h3><p class="pz-wh">Baja California.</p><p class="pz-sk">Days in the water and nights on the beach.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Costa Rica surf week</h3><p class="pz-wh">Nosara. Bearing 121° from San Diego.</p><p class="pz-sk">A week of warm water and a wave to yourself.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/trip/costa">See the expedition</a></div></div><ol class="pz-rail"><li><i>1</i><span>Surf day</span></li><li><i>2</i><span>Dive day</span></li><li><i>3</i><span>Baja surf and camp</span></li><li><i>↑</i><span>Costa Rica surf week</span></li></ol></div></section><section class="pz" id="pw-rock"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_rock1.jpg" data-src="c_rock1.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_rock4.jpg" data-src="c_rock4.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_rock.jpg" data-src="rock.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_rock2.jpg" data-src="c_rock2.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Rock</h2><p>From your first tie-in to days on desert granite.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Crag day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Tie in, belay, climb and lower with a guide.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/trip/rock">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Rope skills day</h3><p class="pz-wh">On real rock, one day.</p><p class="pz-sk">Build an anchor you would trust your weight to.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>Multi-pitch course</h3><p class="pz-wh">Guided. Two days.</p><p class="pz-sk">Leave the ground and keep going, pitch after pitch.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Joshua Tree climbing trip</h3><p class="pz-wh">Joshua Tree, California.</p><p class="pz-sk">Days on granite and nights in the desert.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/book">Request dates</a></div></div><ol class="pz-rail"><li><i>1</i><span>Crag day</span></li><li><i>2</i><span>Rope skills day</span></li><li><i>3</i><span>Multi-pitch course</span></li><li><i>↑</i><span>Joshua Tree climbing trip</span></li></ol></div></section><section class="pz alt" id="pw-science"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_sci1.jpg" data-src="c_sci1.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_dive.jpg" data-src="dive.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_sci3.jpg" data-src="c_sci3.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_sci4.jpg" data-src="c_sci4.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Science</h2><p>From learning a field method to joining a working expedition.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Field methods day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Collect data that someone else can use.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Survey weekend</h3><p class="pz-wh">On the water. Two days.</p><p class="pz-sk">Run a transect from start to finish.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Request dates</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>Join a research trip</h3><p class="pz-wh">With a field team.</p><p class="pz-sk">Work alongside scientists on a real project.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/science">See the science trips</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Science expedition</h3><p class="pz-wh">By application.</p><p class="pz-sk">Take a place on a working expedition.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/science">How to apply</a></div></div><ol class="pz-rail"><li><i>1</i><span>Field methods day</span></li><li><i>2</i><span>Survey weekend</span></li><li><i>3</i><span>Join a research trip</span></li><li><i>↑</i><span>Science expedition</span></li></ol></div></section>
+<section class="pz" id="pw-mountain"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_trail.jpg" data-src="trail.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_s_tent.jpg" data-src="s_tent.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_s_fire.jpg" data-src="s_fire.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_s_ridge.jpg" data-src="s_ridge.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Mountain</h2><p>From a day on a San Diego trail to Everest Base Camp.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Trail day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Carry a loaded pack for a full day on trail and finish with something left.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/trip/trail">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Sierra trek</h3><p class="pz-wh">Eastern Sierra. A long weekend.</p><p class="pz-sk">Sleep out at altitude, carry everything you need, and walk again the next morning.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>Patagonia W Trek</h3><p class="pz-wh">Torres del Paine. 5 days.</p><p class="pz-sk">Five days on foot, back to back, in weather that changes by the hour.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/trip/pack">See the trip</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Everest Base Camp</h3><p class="pz-wh">Nepal. Bearing 337° from San Diego.</p><p class="pz-sk">Two weeks at altitude. Everything before this was practice for it.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/trip/everest">See the expedition</a></div></div><ol class="pz-rail"><li><i>1</i><span>Trail day</span></li><li><i>2</i><span>Sierra trek</span></li><li><i>3</i><span>Patagonia W Trek</span></li><li><i>↑</i><span>Everest Base Camp</span></li></ol></div></section><section class="pz alt" id="pw-snow"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_snow1.jpg" data-src="c_snow1.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_snow2.jpg" data-src="c_snow2.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_snow3.jpg" data-src="c_snow3.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_ice.jpg" data-src="ice.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Snow</h2><p>From reading a snowpack to skiing off a boat in the Arctic.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Avalanche course</h3><p class="pz-wh">On snow, with an instructor.</p><p class="pz-sk">Read the snowpack, carry the rescue gear, and know how to use it.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Backcountry day</h3><p class="pz-wh">Guided. One day.</p><p class="pz-sk">Skin up, transition at the top, and ski down under your own power.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>British Columbia cat skiing</h3><p class="pz-wh">Skeena Mountains, British Columbia.</p><p class="pz-sk">Deep snow, run after run, for days in a row.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/trip/ski">See the trip</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Svalbard ski and sail</h3><p class="pz-wh">Spitsbergen. 8 days. Bearing 009° from San Diego.</p><p class="pz-sk">Sail to the slope, ski it, and sleep on the boat.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/trip/ice">See the expedition</a></div></div><ol class="pz-rail"><li><i>1</i><span>Avalanche course</span></li><li><i>2</i><span>Backcountry day</span></li><li><i>3</i><span>British Columbia cat skiing</span></li><li><i>↑</i><span>Svalbard ski and sail</span></li></ol></div></section><section class="pz" id="pw-vessel"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_sea.jpg" data-src="sea.mp4"></video></div><div class="pz-sc"><img src="sea.jpg" alt="" loading="lazy"></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_ves2.jpg" data-src="c_ves2.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_ice.jpg" data-src="ice.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Vessel</h2><p>From standing your first watch to crewing in the high Arctic.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Offshore day as crew</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Stand a watch, handle lines, and steer a compass course.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/trip/sea">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Catalina crossing</h3><p class="pz-wh">San Diego to Catalina Island.</p><p class="pz-sk">Plan a passage, make it, and anchor at the other end.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>A week living aboard</h3><p class="pz-wh">Seven days on a moving boat.</p><p class="pz-sk">Sleep, cook, navigate and keep the boat running as crew.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Svalbard ski and sail</h3><p class="pz-wh">Spitsbergen. 8 days. Bearing 009° from San Diego.</p><p class="pz-sk">Crew a sailing vessel among glaciers and sea ice.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/trip/ice">See the expedition</a></div></div><ol class="pz-rail"><li><i>1</i><span>Offshore day as crew</span></li><li><i>2</i><span>Catalina crossing</span></li><li><i>3</i><span>A week living aboard</span></li><li><i>↑</i><span>Svalbard ski and sail</span></li></ol></div></section><section class="pz alt" id="pw-water"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_wat1.jpg" data-src="c_wat1.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_dive.jpg" data-src="dive.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_wat2.jpg" data-src="c_wat2.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_surf.jpg" data-src="surf.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Water</h2><p>From your first wave to a surf week on the Nosara coast.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Surf day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Paddle out, read the break, and catch a wave on your own.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/trip/surf">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Dive day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Descend into the kelp forest with a guide beside you.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/trip/dive">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>Baja surf and camp</h3><p class="pz-wh">Baja California.</p><p class="pz-sk">Days in the water and nights on the beach.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Costa Rica surf week</h3><p class="pz-wh">Nosara. Bearing 121° from San Diego.</p><p class="pz-sk">A week of warm water and a wave to yourself.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/trip/costa">See the expedition</a></div></div><ol class="pz-rail"><li><i>1</i><span>Surf day</span></li><li><i>2</i><span>Dive day</span></li><li><i>3</i><span>Baja surf and camp</span></li><li><i>↑</i><span>Costa Rica surf week</span></li></ol></div></section><section class="pz" id="pw-rock"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_rock1.jpg" data-src="c_rock1.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_rock4.jpg" data-src="c_rock4.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_rock.jpg" data-src="rock.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_rock2.jpg" data-src="c_rock2.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Rock</h2><p>From your first tie-in to days on desert granite.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Crag day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Tie in, belay, climb and lower with a guide.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/trip/rock">See the trip</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Rope skills day</h3><p class="pz-wh">On real rock, one day.</p><p class="pz-sk">Build an anchor you would trust your weight to.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>Multi-pitch course</h3><p class="pz-wh">Guided. Two days.</p><p class="pz-sk">Leave the ground and keep going, pitch after pitch.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Joshua Tree climbing trip</h3><p class="pz-wh">Joshua Tree, California.</p><p class="pz-sk">Days on granite and nights in the desert.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/book">Ask to join</a></div></div><ol class="pz-rail"><li><i>1</i><span>Crag day</span></li><li><i>2</i><span>Rope skills day</span></li><li><i>3</i><span>Multi-pitch course</span></li><li><i>↑</i><span>Joshua Tree climbing trip</span></li></ol></div></section><section class="pz alt" id="pw-science"><div class="pz-stick"><div class="pz-frame"><div class="pz-media"><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_sci1.jpg" data-src="c_sci1.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_dive.jpg" data-src="dive.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_sci3.jpg" data-src="c_sci3.mp4"></video></div><div class="pz-sc"><video muted loop playsinline preload="none" poster="pw_c_sci4.jpg" data-src="c_sci4.mp4"></video></div></div><div class="pz-shade"></div></div><div class="pz-num" aria-hidden="true">1</div><header class="pz-head"><span class="pz-tag">Open now</span><h2>Science</h2><p>From learning a field method to joining a working expedition.</p></header><div class="pz-panel"><div class="pz-st"><span class="pz-lv">Level 1</span><h3>Field methods day</h3><p class="pz-wh">San Diego. One day.</p><p class="pz-sk">Collect data that someone else can use.</p><p class="pz-er">Earns: Skill patch</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Level 2</span><h3>Survey weekend</h3><p class="pz-wh">On the water. Two days.</p><p class="pz-sk">Run a transect from start to finish.</p><p class="pz-er">Earns: Pathway bandana</p><a class="pz-go" href="#/book">Ask to join</a></div><div class="pz-st"><span class="pz-lv">Level 3</span><h3>Join a research trip</h3><p class="pz-wh">With a field team.</p><p class="pz-sk">Work alongside scientists on a real project.</p><p class="pz-er">Earns: Pathway shirt</p><a class="pz-go" href="#/science">See the science trips</a></div><div class="pz-st"><span class="pz-lv">Expedition</span><h3>Science expedition</h3><p class="pz-wh">By application.</p><p class="pz-sk">Take a place on a working expedition.</p><p class="pz-er">Earns: Expedition shirt with the bearing and year</p><a class="pz-go" href="#/science">How to apply</a></div></div><ol class="pz-rail"><li><i>1</i><span>Field methods day</span></li><li><i>2</i><span>Survey weekend</span></li><li><i>3</i><span>Join a research trip</span></li><li><i>↑</i><span>Science expedition</span></li></ol></div></section>
     <section class="alt pf"><div class="wrap">
       <div class="pf-head"><h2>Two things you keep</h2><p>Every sign-off goes in your logbook. Every level earns something you can hold.</p></div>
       <div class="pw-pair">
@@ -1858,17 +1939,18 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     <section><div class="wrap two">
       <div><p class="lede">Ask anything else by email: <a href="mailto:32northexp@gmail.com">32northexp@gmail.com</a></p></div>
       <div>
-        <details open><summary>When do trips start?</summary><p>We are scheduling the first dates now. People who request dates receive them before we publish.</p></details>
+        <details open><summary>When do trips start?</summary><p>We are scheduling the first dates now. People who ask to join receive them before we publish.</p></details>
         <details><summary>What does a trip cost?</summary><p>Our own trips are shared at cost. The people going split the real costs of the boat, beds, food and fuel in equal shares, organizers included. 32 North adds nothing on top. We send the quotes before you commit. Partner expeditions are different: the operator sets the price and you pay the operator.</p></details>
         <details><summary>How do I pay?</summary><p>This site takes no payment. We send the quotes and how to pay your share with your confirmed dates.</p></details>
-        <details><summary>Who runs the trips?</summary><p>32 North runs the local trips. Partner operators run the international expeditions, and we name the operator before you book. See <a href="#/partners">partner standards</a>.</p></details>
+        <details><summary>How does 32 North make money?</summary><p>Not from the people on its own trips. <a href="#/media">32 North Media</a> sells film, photography, web and data work to brands, operators and conservation groups. Some partner operators also pay a referral fee out of their own price when someone joins their expedition.</p></details>
+        <details><summary>Who runs the trips?</summary><p>32 North organizes its own trips, and the people going share the costs. Partner operators run the international expeditions, and we name the operator before you commit. See <a href="#/partners">partner standards</a>.</p></details>
         <details><summary>How do you choose partners?</summary><p>Each operator has to pass six checks covering licences, insurance, guide qualifications, emergency planning, group size and references. See <a href="#/partners">partner standards</a>.</p></details>
         <details><summary>Do I need experience?</summary><p>Tell us what you have done and we will recommend a trip. Each expedition has its own requirements, and we send them with the dates.</p></details>
         <details><summary>What about cancellation?</summary><p>Cancellation terms depend on the operator. We send them in writing with your dates, before you pay.</p></details>
         <details><summary>Where do trips leave from?</summary><p>Local trips leave from San Diego. International expeditions start at the destination, and we help you plan the travel.</p></details>
       </div>
     </div></section>
-    <a class="band" href="#/book" style="background-image:url(peaks.jpg)"><span><b>Ready to pick dates?</b><i>Request dates</i></span></a>
+    <a class="band" href="#/book" style="background-image:url(peaks.jpg)"><span><b>Ready to pick dates?</b><i>Ask to join</i></span></a>
   </div>
 </main>
 
@@ -1876,11 +1958,11 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
 <footer>
   <div class="wrap fcols">
     <div><a class="logo" href="#/"><img class="m32 m32-d" src="mark32.png" alt="" width="497" height="160"><img class="m32 m32-l" src="mark32_w.png" alt="" width="497" height="160"></a><p>San Diego, California<br>32°42′57″N 117°09′40″W</p></div>
-    <div><h4>Trips</h4><a href="#/trips">All trips</a><a href="#/trips/exp">Partner expeditions</a><a href="#/trips/local">San Diego trips</a><a href="#/trips/new">New for 2027</a><a href="#/trip/ski">British Columbia cat skiing</a><a href="#/trip/ice">Svalbard ski and sail</a><a href="#/trip/everest">Everest Base Camp trek</a><a href="#/trip/kili">Kilimanjaro</a><a href="#/trip/pack">Patagonia W Trek</a><a href="#/trip/costa">Costa Rica surfing</a><a href="#/trip/sea">Offshore days</a></div>
-    <div><h4>Join</h4><a href="#/book">Request dates</a><a href="#/faq">Questions</a><a href="mailto:32northexp@gmail.com">Email us</a></div>
+    <div><h4>Expeditions</h4><a href="#/trips">All trips</a><a href="#/trips/exp">Partner expeditions</a><a href="#/trips/local">San Diego trips</a><a href="#/trips/new">New for 2027</a><a href="#/trip/ski">British Columbia cat skiing</a><a href="#/trip/ice">Svalbard ski and sail</a><a href="#/trip/everest">Everest Base Camp trek</a><a href="#/trip/kili">Kilimanjaro</a><a href="#/trip/pack">Patagonia W Trek</a><a href="#/trip/costa">Costa Rica surfing</a><a href="#/trip/sea">Offshore days</a></div>
+    <div><h4>Join</h4><a href="#/book">Ask to join</a><a href="#/faq">Questions</a><a href="mailto:32northexp@gmail.com">Email us</a><h4 style="margin-top:22px">Media</h4><a href="#/media">32 North Media</a><a href="https://calendar.app.google/R5NTQZyn5gSPKeSa6" target="_blank" rel="noopener">Book a call</a></div>
     <div><h4>Company</h4><a href="#/about">About</a><a href="#/partners">Partner standards</a><a href="#/pathways">Pathways</a><a href="#/conservation">Conservation</a><a href="#/science">Science expeditions</a><a href="#/team">Science team</a><a href="#/films">Films</a><button type="button" id="replay">Replay the intro</button></div>
   </div>
-  <div class="wrap fine2">© 2026 32 North Expeditions</div>
+  <div class="wrap fine2">© 2026 32 North. Expeditions and Media.</div>
 </footer>
 
 <script>
@@ -2293,7 +2375,7 @@ window.scrollTo(0, 0);
     return '<article class="card" data-tier="' + t.tier + '" data-cat="' + t.cat + '" data-model="' + t.model + '"><a class="ph" href="#/trip/' + t.id + '" style="' + t.bg + '" aria-label="' + t.name + '">' + media + '</a>' +
       '<p class="type ' + t.tier + '">' + t.type + '<span class="e5-tag ' + t.model + '">' + (t.model === 'cons' ? 'Conservation' : 'Pathways') + '</span></p><h3><a href="#/trip/' + t.id + '">' + t.name + '</a></h3><p class="line">' + t.line + '</p>' +
       '<p class="meta">' + t.len + '  /  ' + (t.when ? t.when : (t.op === '32 North' ? 'Run by 32 North' : 'Booked with 32 North')) + '</p>' +
-      '<div class="row"><a class="go" href="#/book/' + t.id + '">Request dates</a><a href="#/trip/' + t.id + '">View trip ›</a></div></article>';
+      '<div class="row"><a class="go" href="#/book/' + t.id + '">Ask to join</a><a href="#/trip/' + t.id + '">View trip ›</a></div></article>';
   }
   function fill(grid, list){ grid.innerHTML = list.map(tile).join(''); }
   fill(document.querySelector('[data-grid="exp"]'), TRIPS.filter(function(t){ return t.tier === 'exp'; }));
@@ -2417,7 +2499,7 @@ window.scrollTo(0, 0);
     $('t-prev').href = '#/trip/' + pv.id; $('t-prev').innerHTML = '<small>‹ Previous trip</small>' + pv.name;
     $('t-next').href = '#/trip/' + nx.id; $('t-next').innerHTML = '<small>Next trip ›</small>' + nx.name;
     showMap(t);
-    $('t-who').innerHTML = t.op === '32 North' ? (t.id === 'sea' ? '32 North runs this trip under a USCG 100-Ton Master.' : '32 North runs this trip.') : (t.stage ? 'We are in discussion with ' + t.partner + ' about running this trip. Nothing is agreed yet. Request dates and we will tell you where it stands.' : t.partner ? '32 North plans and books this trip. ' + t.partner + ' runs it on the ground. ' + t.facts + ' We are completing our <a href="#/partners">partner checks</a> with them.' : '32 North plans and books this trip. A vetted local ground team guides it, and it has to pass our <a href="#/partners">partner standards</a> before we name it.');
+    $('t-who').innerHTML = t.op === '32 North' ? (t.id === 'sea' ? '32 North organizes this trip. A USCG 100-Ton Master skippers the boat.' : '32 North organizes this trip. Costs are shared.') : (t.stage ? 'We are in discussion with ' + t.partner + ' about running this trip. Nothing is agreed yet. Ask to join and we will tell you where it stands.' : t.partner ? '32 North plans and books this trip. ' + t.partner + ' runs it on the ground. ' + t.facts + ' We are completing our <a href="#/partners">partner checks</a> with them.' : '32 North plans and books this trip. A vetted local ground team guides it, and it has to pass our <a href="#/partners">partner standards</a> before we name it.');
     var th = $('t-hero'); th.innerHTML = '';
     var hx = TX[t.id] && TX[t.id].hero;
     if (hx){ th.style.cssText = 'background-image:url(' + hx[0] + ')'; var hc = document.createElement('span'); hc.className = 'tx-credit'; hc.textContent = hx[1]; th.appendChild(hc); }
@@ -2438,7 +2520,7 @@ window.scrollTo(0, 0);
     if (!document.querySelector('.view[data-view="' + name + '"]')) name = 'home';
     if (name === 'trips'){ var fb = document.querySelector('.filters button[data-f="' + (p[1] || 'all') + '"]'); if (fb) fb.click(); }
     if (name === 'book'){ if (p[1] && byId[p[1]]) st.trip = byId[p[1]].name; step = 0; paint(); }
-    if (name !== 'trip') document.title = '32 North Expeditions. Life at new latitudes.';
+    if (name !== 'trip') document.title = name === 'media' ? '32 North Media' : '32 North Expeditions. Life at new latitudes.';
     all('video').forEach(function(v){ if (!v.closest('#intro') && !v.hasAttribute('data-auto')) v.pause(); });
     view = name;
     top.classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false');
@@ -3075,7 +3157,7 @@ window.scrollTo(0, 0);
 <script>
 /* v55 impact counters. Edit the numbers here after each trip. */
 (function(){
-  var IMPACT = {asOf: '', rows: [[12, 'Tonnes of CO2e saved by travelling together'], [4, 'Research projects supported'], [6200, 'Dollars to conservation partners', '$'], [310, 'Hours of field work'], [48, 'Guests on trips'], [420, 'Kilograms of debris removed']]};
+  var IMPACT = {asOf: '', rows: [[12, 'Tonnes of CO2e saved by travelling together'], [4, 'Research projects supported'], [6200, 'Dollars to conservation partners', '$'], [310, 'Hours of field work'], [48, 'People on trips'], [420, 'Kilograms of debris removed']]};
   var html = IMPACT.rows.map(function(r){ return '<div>' + (r[0] === null ? '<b class="e5-ph" role="img" aria-label="Not counted yet"></b>' : '<b>' + (r[2] || '') + r[0].toLocaleString('en-US') + '</b>') + '<span>' + r[1] + '</span></div>'; }).join('');
   [].forEach.call(document.querySelectorAll('[data-impact]'), function(el){ el.innerHTML = html; });
   [].forEach.call(document.querySelectorAll('[data-impact-asof]'), function(el){ el.textContent = IMPACT.asOf ? 'Counted to ' + IMPACT.asOf + '.' : 'Targets for 2027. Counted so far: 0 trips.'; });

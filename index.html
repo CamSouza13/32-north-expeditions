@@ -1325,6 +1325,28 @@ html body .view .e8-how .steps p,html body .view .e8-how .e7-note{color:#e6e4de}
   .e8-half,.e8-half .e8-bg{transition:none}
 }
 </style>
+<style id="v59">
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #e8501a;outline-offset:3px;border-radius:6px}
+html body .view section.hp{padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}
+html body .e5-nums b{font-family:var(--head)!important;font-weight:600!important;letter-spacing:-.035em!important;font-variant-numeric:normal!important;font-feature-settings:normal!important}
+html body .e5-tag,html body .pill{font-size:12px!important}
+html body .card .type,html body p.type,html body .eyebrow,html body .phead p{font-size:12.5px!important}
+html body .e5-tagline{font-size:12px!important}
+html body .fcols h4{font-size:13px!important}
+html body .hp-s{display:inline-block;padding:10px 0}
+html body .e5-imp-foot span,html body .e5-imp-foot a{font-size:13px!important}
+@media (max-width:760px){
+  html body .top.open{background:#fff!important;color:#111!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html body .top.open nav a:not(.cta){position:absolute!important;left:0;right:0;height:54px!important;display:flex!important;align-items:center;padding:0 var(--gutter)!important;background:#fff!important;color:#111!important;opacity:1!important;font-size:18px!important;font-weight:600!important;border-bottom:1px solid #e3e1da!important}
+  html body .top.open nav a:nth-of-type(1){top:calc(var(--bar) + 0px)!important}html body .top.open nav a:nth-of-type(2){top:calc(var(--bar) + 54px)!important}html body .top.open nav a:nth-of-type(3){top:calc(var(--bar) + 108px)!important}html body .top.open nav a:nth-of-type(4){top:calc(var(--bar) + 162px)!important}html body .top.open nav a:nth-of-type(5){top:calc(var(--bar) + 216px)!important}html body .top.open nav a:nth-of-type(6){top:calc(var(--bar) + 270px)!important}html body .top.open nav a:nth-of-type(7){top:calc(var(--bar) + 324px)!important}
+  html body .top.open::after{content:"";position:fixed;left:0;right:0;top:calc(var(--bar) + 378px);height:100vh;background:rgba(0,0,0,.5);pointer-events:none}
+  html body .top .menu{min-height:40px;min-width:64px;padding:0 14px!important;font-size:14px!important;align-items:center;justify-content:center}
+  html body .top .logo{display:inline-flex;align-items:center;min-height:40px}
+  html body .fcols a:not(.logo),html body .fcols button{padding:10px 0!important}
+  html body .e6-list button{min-height:40px}
+  html body .e5-m::before{background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.6) 28%,rgba(0,0,0,.9) 60%)}
+}
+</style>
 <style id="v56">
 /* v56: counter placeholder, globe */
 #roomhero{display:none!important}
@@ -2454,7 +2476,7 @@ window.scrollTo(0, 0);
     var media = '<img src="' + ((TX[t.id] && TX[t.id].card) || t.id + '_m.jpg') + '" alt="" loading="lazy">';
     return '<article class="card" data-tier="' + t.tier + '" data-cat="' + t.cat + '" data-model="' + t.model + '"><a class="ph" href="#/trip/' + t.id + '" style="' + t.bg + '" aria-label="' + t.name + '">' + media + '</a>' +
       '<p class="type ' + t.tier + '">' + t.type + '<span class="e5-tag ' + t.model + '">' + (t.model === 'cons' ? 'Conservation' : 'Pathways') + '</span></p><h3><a href="#/trip/' + t.id + '">' + t.name + '</a></h3><p class="line">' + t.line + '</p>' +
-      '<p class="meta">' + t.len + '  /  ' + (t.when ? t.when : (t.op === '32 North' ? 'Run by 32 North' : 'Booked with 32 North')) + '</p>' +
+      '<p class="meta">' + t.len + '  /  ' + (t.when ? t.when : (t.op === '32 North' ? 'Organized by 32 North' : 'Run by a partner operator')) + '</p>' +
       '<div class="row"><a class="go" href="#/book/' + t.id + '">Ask to join</a><a href="#/trip/' + t.id + '">View trip ›</a></div></article>';
   }
   function fill(grid, list){ grid.innerHTML = list.map(tile).join(''); }
@@ -2470,7 +2492,7 @@ window.scrollTo(0, 0);
   }); });
   $('status').innerHTML = TRIPS.map(function(t){
     var own = t.op === '32 North';
-    return '<tr><td><a href="#/trip/' + t.id + '">' + t.name + '</a></td><td>' + t.type + '</td><td>' + (own ? '32 North' : (t.partner || 'Not yet named')) + '</td><td><span class="pill' + (own ? ' ok' : '') + '">' + (own ? 'Operated by 32 North' : (t.partner ? (t.stage ? 'In discussion' : 'Partner confirmed, checks in progress') : 'Partner being selected')) + '</span></td></tr>';
+    return '<tr><td><a href="#/trip/' + t.id + '">' + t.name + '</a></td><td>' + t.type + '</td><td>' + (own ? '32 North' : (t.partner || 'Not yet named')) + '</td><td><span class="pill' + (own ? ' ok' : '') + '">' + (own ? 'Organized by 32 North' : (t.partner ? (t.stage ? 'In discussion' : 'Partner confirmed, checks in progress') : 'Partner being selected')) + '</span></td></tr>';
   }).join('');
 
 
@@ -2809,7 +2831,7 @@ window.scrollTo(0, 0);
     $('b-n').textContent = st.n;
     var ti = openBy[st.trip], bi = $('b-info'); bi.hidden = !ti;
     if (ti) $('e-trip').textContent = '';
-    if (ti) bi.innerHTML = '<b>' + ti.name + '</b><span>' + ti.len + (ti.partner ? ' · Run by ' + ti.partner : ' · Run by 32 North') + '</span><span>Price: ' + priceOf(ti) + '</span>';
+    if (ti) bi.innerHTML = '<b>' + ti.name + '</b><span>' + ti.len + (ti.partner ? ' · Run by ' + ti.partner : ' · Organized by 32 North') + '</span><span>Cost: ' + priceOf(ti) + '</span>';
     all('#bk .stepv').forEach(function(s, i){ s.hidden = i !== step; });
     all('#prog li').forEach(function(l, i){ l.classList.toggle('on', i === step); });
     $('b-back').hidden = step === 0; $('b-next').hidden = step === 2;

@@ -1326,6 +1326,58 @@ html body .view .e8-how .steps p,html body .view .e8-how .e7-note{color:#e6e4de}
   .e8-half,.e8-half .e8-bg{transition:none}
 }
 </style>
+<style id="v63">
+html body .view section.c3-crew{background:#0e0e0f;color:#fff;padding:clamp(60px,8vw,120px) var(--gutter)}
+html body .view section.c3-pass{background:#0e0e0f;color:#fff;padding:clamp(40px,6vw,96px) var(--gutter) clamp(60px,8vw,120px)}
+.c3-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+html body .view section .c3-head h2{margin:0!important;font:700 clamp(40px,6vw,88px)/.95 var(--head)!important;letter-spacing:-.03em!important;color:inherit!important;opacity:1}
+.c3-head p{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.5;opacity:.82;max-width:46ch}
+html body .view section .c3-head.dark h2{color:var(--ink)!important;font-size:clamp(34px,4.2vw,60px)!important}
+.c3-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);counter-reset:c3}
+.c3-steps li{counter-increment:c3;border:1px solid #2c2c2f;border-radius:18px;padding:clamp(20px,2vw,28px);display:grid;gap:10px;align-content:start;background:#151517}
+.c3-steps li::before{content:"0" counter(c3);font:700 15px/1 var(--head);color:#e8501a;letter-spacing:.04em}
+.c3-steps b{font:700 clamp(22px,1.8vw,26px)/1.1 var(--head)}
+.c3-steps span{font-size:16px;line-height:1.5;opacity:.8}
+.c3-steps li:first-child{background:#e8501a;border-color:#e8501a;color:#111}
+.c3-steps li:first-child::before{color:#111}
+.c3-light{grid-template-columns:1fr 1fr}
+.c3-light li{background:#fff;border-color:var(--line);color:var(--ink)}
+.c3-light li span{opacity:.75}
+html body .view section.c3-hours{background:#e8501a;color:#111;padding:clamp(56px,7vw,110px) var(--gutter)}
+.c3-hours .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.c3-big{display:grid}
+.c3-big b{font:800 clamp(96px,15vw,220px)/.85 var(--head);letter-spacing:-.05em}
+.c3-big span{font:700 clamp(18px,1.6vw,24px)/1 var(--head);text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
+html body .view .c3-hx h2{margin:0 0 14px;font:700 clamp(30px,3.4vw,48px)/1 var(--head);color:#111}
+.c3-hx p{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;max-width:56ch}
+.c3-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px!important}
+.c3-hours .btn{background:#111!important;color:#fff!important;border-color:#111!important}
+.c3-sl{color:#111;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.c3-pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,22px)}
+.c3-card{border:1px solid #2c2c2f;border-radius:18px;padding:clamp(22px,2.4vw,34px);background:#151517;display:grid;gap:8px;align-content:start}
+.c3-card b{font:700 22px/1.15 var(--head)}
+.c3-card p{margin:0;font-size:16px;line-height:1.5;opacity:.82}
+.c3-card a{color:#e8501a}
+.c3-k{font:700 12.5px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:#e8501a}
+.c3-main{background:#e8501a;border-color:#e8501a;color:#111;gap:16px}
+.c3-main .c3-k{color:#111}
+.c3-main ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.c3-main li{font:600 clamp(18px,1.5vw,21px)/1.3 var(--head);padding-left:30px;position:relative}
+.c3-main li::before{content:"";position:absolute;left:0;top:.28em;width:16px;height:9px;border-left:3px solid #111;border-bottom:3px solid #111;transform:rotate(-45deg)}
+.c3-main .c3-fine{opacity:.8;font-size:15px}
+.c3-main .btn{justify-self:start;background:#111!important;color:#fff!important;border-color:#111!important}
+.c3-side{display:grid;gap:clamp(14px,1.6vw,22px)}
+.c3-cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.c3-cal > div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;gap:6px;align-content:start}
+.c3-cal span{font:700 12.5px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:#c2410c}
+.c3-cal b{font:700 20px/1.15 var(--head);color:var(--ink)}
+.c3-cal p{margin:0;font-size:15.5px;line-height:1.45;color:#3a3a3a}
+.c3-note{margin:22px 0 0;font-size:16px;color:#3a3a3a}
+.c3-form select{appearance:auto}
+@media (max-width:1000px){.c3-steps,.c3-cal{grid-template-columns:repeat(2,minmax(0,1fr))}.c3-pgrid{grid-template-columns:1fr}}
+@media (max-width:760px){.c3-head{grid-template-columns:1fr}.c3-hours .wrap{grid-template-columns:1fr}}
+@media (max-width:560px){.c3-steps,.c3-cal,.c3-light{grid-template-columns:1fr}}
+</style>
 <style id="v62">
 html body .view section.e9-why{background:#0e0e0f;color:#fff;padding:clamp(54px,7vw,110px) var(--gutter)}
 html body .view .e9-why h2{color:#fff;margin:0 0 clamp(24px,3vw,44px)}
@@ -1471,14 +1523,13 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
 <header class="top" id="top">
   <a class="logo" href="#/" aria-label="32 North, home"><img class="m32 m32-d" src="mark32.png" alt="" width="497" height="160"><img class="m32 m32-l" src="mark32_w.png" alt="" width="497" height="160"></a>
   <nav aria-label="Pages">
+    <a href="#/season">The season</a>
     <a href="#/trips">Trips</a>
-    <a href="#/pathways">Pathways</a>
     <a href="#/conservation">Conservation</a>
-    <a href="#/science">Science</a>
     <a href="#/media">Media</a>
     <a href="#/about">About</a>
     <a href="#/faq">Questions</a>
-    <a class="cta" href="#/book">Join</a>
+    <a class="cta" href="#/join">Join</a>
     <button class="menu" type="button" id="menu" aria-expanded="false">Menu</button>
   </nav>
 </header>
@@ -1489,9 +1540,9 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     <video class="e5-vid" src="hero62.mp4" poster="hero62_p.jpg" muted loop playsinline autoplay preload="metadata" data-auto aria-hidden="true"></video>
     <div class="e5-shade"></div>
     <div class="e5-htx">
-      <h1>Life at new latitudes.</h1>
-      <p>Small-crew trips to surf, sail, climb and ski. Each one gives a day to research, or to the people looking after the place.</p>
-      <div class="e5-hbtn"><a class="btn inv" href="#/trips">Show me the trips</a><a class="btn line" href="#/conservation">What a trip gives back</a></div>
+      <h1>Come alone. Leave with a crew.</h1>
+      <p>A San Diego crew of 8 to 10 people and a whole season outside together: surf days, trail days, a crossing and a week aboard. Same faces all year.</p>
+      <div class="e5-hbtn"><a class="btn inv" href="#/join">Join the Class of 2027</a><a class="btn line" href="#/season">How a season works</a></div>
     </div>
   </div>
 
@@ -1500,18 +1551,37 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
       <video class="e8-bg" src="bg_ice.mp4" poster="bg_ice_p.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
       <div class="e8-dim"></div>
       <div class="e8-lines">
-        <h2>A reason to go</h2>
-        <p>Every trip takes something from the place it visits. We think it should give something back.</p>
-        <p class="sm">So each 32 North trip carries a donation, a day of field work or data for a research project. We go as one small crew, which uses less than the same people travelling alone. Afterwards we publish what the trip gave.</p>
-        <p>We are building the kind of travel that wild places come out ahead on.</p>
+        <h2>Why we started this</h2>
+        <p>We had the adventures. We didn&rsquo;t have the people.</p>
+        <p class="sm">Between the two of us, we&rsquo;ve restored coral in the Florida Keys, pulled marine debris off O&lsquo;ahu&rsquo;s coast, earned a captain&rsquo;s license and chased swells up and down the Pacific. Most of it, we did alone. The people we met on trips were great for five days, then gone.</p>
+        <p>So we started the thing we were looking for: a small crew that keeps going after the trip ends.</p>
       </div>
       <div class="e8-bar" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
+  <section class="c3-crew"><div class="wrap">
+    <div class="c3-head"><h2>A crew, not a trip</h2><p>Nobody needs another trip. Most of us need people to go with, and to come back to.</p></div>
+    <ol class="c3-steps">
+      <li><b>Get your pass</b><span>Then fill out a short survey about you, your schedule and what you&rsquo;re into.</span></li>
+      <li><b>Meet your crew</b><span>We put you with 8 to 10 people at a similar stage of life. Same faces, all season.</span></li>
+      <li><b>Put in the hours</b><span>Trail days, surf days, a trek, a crossing, and a meetup every month.</span></li>
+      <li><b>Never just say bye</b><span>Every day ends with the next date on the calendar. Your crew host keeps it going.</span></li>
+    </ol>
+  </div></section>
+
+  <section class="c3-hours"><div class="wrap">
+    <div class="c3-big"><b>200+</b><span>hours together</span></div>
+    <div class="c3-hx">
+      <h2>Why a whole season</h2>
+      <p>Research at the University of Kansas found people need about 50 hours together to become casual friends, about 90 to become friends and more than 200 to become close friends. One trip can&rsquo;t get you there. A season can.</p>
+      <p class="c3-links"><a class="btn" href="#/join">Join the Class of 2027</a><a class="c3-sl" href="#/season">See the season</a></p>
+    </div>
+  </div></section>
+
   <section class="e8-split">
-    <h2 class="e8-split-h">The trips, and the stories from them</h2>
-    <a class="e8-half" href="#/trips" style="background:#05080b url(bg_sea_p.jpg) center/cover"><video class="e8-bg" src="bg_sea.mp4" poster="bg_sea_p.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video><span>The trips</span><h3>32 North<br>Expeditions</h3><p>Trips with a small crew, close to home and far from it. Each one gives time to research or conservation.</p><i>Find my trip</i></a>
+    <h2 class="e8-split-h">The crews, and the stories from them</h2>
+    <a class="e8-half" href="#/season" style="background:#05080b url(bg_sea_p.jpg) center/cover"><video class="e8-bg" src="bg_sea.mp4" poster="bg_sea_p.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video><span>The crews</span><h3>32 North<br>Expeditions</h3><p>A San Diego crew and a whole season outside together, with a day given back to the places we play.</p><i>How a season works</i></a>
     <a class="e8-half" href="#/media" style="background:#05080b url(mfly_p.jpg) center/cover"><video class="e8-bg" src="mfly.mp4" poster="mfly_p.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video><span>The stories</span><h3>32 North<br>Media</h3><p>Film, photography, websites and data work for brands, operators and conservation groups.</p><i>See the work</i></a>
   </section>
 
@@ -1524,23 +1594,28 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     <p class="e5-imp-foot"><span data-impact-asof></span><a href="#/conservation">How we count</a></p>
   </div></section>
 
-  <section class="e5-models"><div class="wrap">
-    <h2>Come for a skill, or for the place</h2>
-    <div class="e5-two">
-      <a class="e5-m" href="#/pathways" style="background-image:url(pw_s_ridge.jpg)">
-        <span class="e5-mk">Pathways</span>
-        <b>Leave with a skill.</b>
-        <p>Each trip teaches one skill. A guide signs it off in your logbook, and the next level opens.</p>
-        <ul><li>One named skill per trip</li><li>Signed off by your guide</li><li>Six pathways, from a day out to an expedition</li></ul>
-        <i>See the pathways</i>
-      </a>
-      <a class="e5-m" href="#/conservation" style="background-image:url(reef.jpg)">
-        <span class="e5-mk">Conservation</span>
-        <b>Leave the place better.</b>
-        <p>Each trip is built with two partners: a gear or industry brand that backs it, and a conservation group that gets the result.</p>
-        <ul><li>A donation to the conservation partner</li><li>Field work on the trip: surveys, cleanups, restoration</li><li>A short film and photos both partners can use</li></ul>
-        <i>How it works</i>
-      </a>
+  <section class="c3-pass"><div class="wrap">
+    <div class="c3-head"><h2>The Crew Pass</h2><p>One yearly pass. One crew. A whole season of days outside and the people who turn into your people.</p></div>
+    <div class="c3-pgrid">
+      <div class="c3-card c3-main">
+        <span class="c3-k">Crew Pass &middot; Class of 2027</span>
+        <ul>
+          <li>Matched into a crew of 8 to 10</li>
+          <li>A meetup every month</li>
+          <li>A full season of crew days</li>
+          <li>A crew host who keeps it going</li>
+          <li>Season opener and closer with every crew</li>
+          <li>First pick on add-on trips</li>
+          <li>Your logbook, signed by your crew</li>
+        </ul>
+        <p class="c3-fine">Founding passes go to the founding list first.</p>
+        <a class="btn" href="#/join">Request a founding pass</a>
+      </div>
+      <div class="c3-side">
+        <div class="c3-card"><span class="c3-k">Nervous? Start here</span><b>Come Solo day</b><p>Try one crew day before you join. Tell us when you request a pass.</p></div>
+        <div class="c3-card"><span class="c3-k">Leave it better</span><b>A day given back</b><p>Every season, crews pitch in on beach cleanups, fish surveys and other small conservation projects in the places we play.</p></div>
+        <div class="c3-card"><span class="c3-k">For companies</span><b>Team Season</b><p>A private crew for your company. Same season, just your people. <a href="mailto:32northexp@gmail.com?subject=Team%20Season">Let&rsquo;s talk</a></p></div>
+      </div>
     </div>
   </div></section>
 
@@ -1588,19 +1663,6 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
   </div>
 
 
-  <section class="hp"><div class="wrap">
-    <div class="hp-top">
-      <div><p class="hp-k">The Pathways program</p><h2>One trip gets you ready for the next</h2></div>
-      <p class="hp-l">Pick a pathway. Each trip teaches one skill, a guide signs it off, and the next level opens. Four steps take you from a day in San Diego to an expedition on the far side of the chart.</p>
-    </div>
-    <div class="hp-tiles"><a class="hp-t" href="#/pathways" style="background-image:url(pw_s_ridge.jpg)"><b>Mountain</b><span>to Everest Base Camp</span></a><a class="hp-t" href="#/pathways" style="background-image:url(pw_c_snow3.jpg)"><b>Snow</b><span>to Svalbard</span></a><a class="hp-t" href="#/pathways" style="background-image:url(pw_sea.jpg)"><b>Vessel</b><span>to the Arctic under sail</span></a><a class="hp-t" href="#/pathways" style="background-image:url(pw_surf.jpg)"><b>Water</b><span>to Costa Rica</span></a><a class="hp-t" href="#/pathways" style="background-image:url(pw_rock.jpg)"><b>Rock</b><span>to Joshua Tree</span></a><a class="hp-t" href="#/pathways" style="background-image:url(pw_dive.jpg)"><b>Science</b><span>to a research expedition</span></a></div>
-    <div class="hp-why">
-      <div><b>You always know what comes next</b><p>Every trip has a next step. You build on the last one and never start over.</p></div>
-      <div><b>You earn it</b><p>Patches, shirts and awards come from a guide's sign-off. They cannot be bought.</p></div>
-      <div><b>You arrive ready</b><p>By the time you reach the expedition, you have already done what it asks of you.</p></div>
-    </div>
-    <p class="hp-cta"><a class="btn" href="#/pathways">Choose my pathway</a><a class="hp-s" href="#/logbook">See how the logbook works</a></p>
-  </div></section>
   <section class="alt">
     <div class="wrap">
       <div class="headrow"><div><p class="eyebrow">San Diego trips</p><h2>Close to home</h2></div><a class="btn ghost" href="#/trips/local">All six San Diego trips</a></div>
@@ -1610,7 +1672,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
   <a class="tcard" href="#/trips/exp"><small><span>32 North Expeditions</span><img class="mk32" src="mark32_w.png" alt="32 North" width="497" height="160"></small><b>2027. Go, learn something, and leave the place better.</b><small><span>Life at new latitudes.</span><span class="go">See the expeditions</span></small></a>
   <section id="activities">
     <div class="wrap">
-      <div class="headrow"><div><p class="eyebrow">Partner expeditions</p><h2>Further out</h2></div><a class="btn ghost" href="#/trips">See every trip</a></div>
+      <div class="headrow"><div><p class="eyebrow">Add-on trips, members first</p><h2>Further out</h2></div><a class="btn ghost" href="#/trips">See every trip</a></div>
       <div class="grid big" data-grid="exp"></div>
     </div>
   </section>
@@ -2080,12 +2142,78 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     </div></section>
   </div>
 
+  <div class="view" data-view="season">
+    <div class="phead" style="background-image:url(local.jpg)"><div class="wrap"><p>The season</p><h1>A crew, not a trip</h1></div></div>
+    <section><div class="wrap two">
+      <div>
+        <p class="lede">Your Crew Pass puts you in a San Diego crew of 8 to 10 people for the 2027 season. You do the days together, meet every month, and end the year with people you know.</p>
+        <p style="margin-top:22px"><a class="btn" href="#/join">Request a founding pass</a></p>
+      </div>
+      <div>
+        <ol class="c3-steps c3-light">
+          <li><b>Get your pass</b><span>Then fill out a short survey about you, your schedule and what you&rsquo;re into.</span></li>
+          <li><b>Meet your crew</b><span>8 to 10 people at a similar stage of life. Same faces, all season.</span></li>
+          <li><b>Put in the hours</b><span>Crew days through the year, plus a meetup every month.</span></li>
+          <li><b>Never just say bye</b><span>Every day ends with the next date on the calendar.</span></li>
+        </ol>
+      </div>
+    </div></section>
+    <section class="alt"><div class="wrap">
+      <div class="c3-head dark"><h2>The 2027 season, roughly</h2><p>Dates go to members first. Hours are estimates.</p></div>
+      <div class="c3-cal">
+        <div><span>Every month</span><b>Crew meetup</b><p>Your crew, a couple of hours, somewhere good.</p></div>
+        <div><span>January</span><b>Season opener</b><p>Every crew, one long table.</p></div>
+        <div><span>Spring</span><b>Trail day and dinner</b><p>Meet everyone, pair up. About 6 hours.</p></div>
+        <div><span>Spring</span><b>Surf day</b><p>Wipe out together. About 12 hours.</p></div>
+        <div><span>Summer</span><b>Sierra trek</b><p>A long weekend in the mountains. About 40 hours.</p></div>
+        <div><span>Summer</span><b>Catalina crossing</b><p>Open water on a licensed charter. About 52 hours.</p></div>
+        <div><span>Fall</span><b>A week aboard</b><p>The big one. 100 hours or more.</p></div>
+        <div><span>December</span><b>Season closer</b><p>Logbooks signed, next season planned.</p></div>
+      </div>
+      <p class="c3-note">Add-on trips for members, priced separately: Big Bear in February, Tofino in June, and the trips on the <a href="#/trips">trips page</a>.</p>
+    </div></section>
+    <section><div class="wrap two">
+      <div><h2>What the pass includes</h2></div>
+      <div><ul class="checks"><li>Matched into a crew of 8 to 10</li><li>A meetup every month</li><li>A full season of crew days</li><li>A crew host who keeps the group going</li><li>Season opener and closer with every crew</li><li>First pick and member rates on add-on trips</li><li>Your logbook, signed by your crew</li><li>One conservation day each season with a named partner</li></ul></div>
+    </div></section>
+    <a class="band" href="#/join" style="background-image:url(peaks.jpg)"><span><b>Come alone if you have to</b><i>Request a founding pass</i></span></a>
+  </div>
+
+  <div class="view" data-view="join">
+    <section><div class="wrap two">
+      <div>
+        <p class="eyebrow">Class of 2027</p><h1 class="pt">Request a founding pass</h1>
+        <p class="lede">Tell us a little about you. We use it to match crews. Founding pass details go to this list first.</p>
+        <ul class="checks" style="margin-top:28px"><li>No payment on this form</li><li>We reply by email with the pass details</li><li>Coming alone is the normal way to join</li></ul>
+        <p style="margin-top:22px">Looking for one trip instead? <a href="#/book">Ask about a trip</a>.</p>
+      </div>
+      <form class="wform c3-form" data-kind="crewpass" data-ok="Got it. You&rsquo;re on the founding list. We&rsquo;ll email you the pass details." data-bad="Add your name and a valid email." novalidate>
+        <label>Full name<input name="name" type="text" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Where in San Diego<select name="area"><option>Coastal (PB, OB, La Jolla, Mission Beach)</option><option>Central</option><option>North County</option><option>East County</option><option>South Bay</option><option>Not in San Diego yet</option></select></label>
+        <label>Stage of life<select name="stage"><option>Student</option><option>Early in my career</option><option>Mid career</option><option>Parent</option><option>Between things</option><option>Retired</option></select></label>
+        <label>When you&rsquo;re free<select name="schedule"><option>Weekends</option><option>Weekday mornings</option><option>Weekday evenings</option><option>Flexible</option></select></label>
+        <label>The day you&rsquo;d pick first<select name="first"><option>Surf</option><option>Trail</option><option>Climbing</option><option>Paddle or sail</option><option>Dive or snorkel</option><option>Dinner and a fire</option></select></label>
+        <label>Coming<select name="alone"><option>On my own</option><option>With a friend</option></select></label>
+        <label>Anything else (optional)<textarea name="notes" rows="3"></textarea></label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Request a founding pass</button>
+        <p class="sent" role="status" hidden></p>
+      </form>
+    </div></section>
+  </div>
+
   <div class="view" data-view="faq">
     <div class="phead" style="background-image:url(trail.jpg)"><div class="wrap"><p>Questions</p><h1>Questions, answered</h1></div></div>
     <section><div class="wrap two">
       <div><p class="lede">Ask anything else by email: <a href="mailto:32northexp@gmail.com">32northexp@gmail.com</a></p></div>
       <div>
-        <details open><summary>When do trips start?</summary><p>We are scheduling the first dates now. People who ask to join receive them before we publish.</p></details>
+        <details open><summary>What is the Crew Pass?</summary><p>A yearly membership. It puts you in a San Diego crew of 8 to 10 people for the season, with a meetup every month, crew days through the year and a host who keeps it going. See <a href="#/season">the season</a>.</p></details>
+        <details><summary>Do I need to bring friends?</summary><p>No. Most people join on their own. That is the point.</p></details>
+        <details><summary>How are crews matched?</summary><p>From the short survey you fill out when you join: where you live, your stage of life, when you are free and what you like doing.</p></details>
+        <details><summary>What does the pass cost?</summary><p>Founding pass details go to the founding list first. <a href="#/join">Request a pass</a> and we will email them to you.</p></details>
+        <details><summary>When does the season start?</summary><p>The 2027 season opens in January. Members get the dates before we publish them.</p></details>
         <details><summary>Who runs the trips?</summary><p>32 North organizes its own trips. Partner operators run the international expeditions, and we name the operator before you commit. See <a href="#/partners">partner standards</a>.</p></details>
         <details><summary>How do you choose partners?</summary><p>Each operator has to pass six checks covering licences, insurance, guide qualifications, emergency planning, group size and references. See <a href="#/partners">partner standards</a>.</p></details>
         <details><summary>Do I need experience?</summary><p>Tell us what you have done and we will recommend a trip. Each expedition has its own requirements, and we send them with the dates.</p></details>
@@ -2093,7 +2221,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
         <details><summary>Where do trips leave from?</summary><p>Local trips leave from San Diego. International expeditions start at the destination, and we help you plan the travel.</p></details>
       </div>
     </div></section>
-    <a class="band" href="#/book" style="background-image:url(peaks.jpg)"><span><b>Ready when you are</b><i>Count me in</i></span></a>
+    <a class="band" href="#/join" style="background-image:url(peaks.jpg)"><span><b>Ready when you are</b><i>Request a founding pass</i></span></a>
   </div>
 </main>
 
@@ -2102,7 +2230,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
   <div class="wrap fcols">
     <div><a class="logo" href="#/"><img class="m32 m32-d" src="mark32.png" alt="" width="497" height="160"><img class="m32 m32-l" src="mark32_w.png" alt="" width="497" height="160"></a><p>San Diego, California<br>32°42′57″N 117°09′40″W</p></div>
     <div><h4>Expeditions</h4><a href="#/trips">All trips</a><a href="#/trips/exp">Partner expeditions</a><a href="#/trips/local">San Diego trips</a><a href="#/trips/new">New for 2027</a><a href="#/trip/ski">British Columbia cat skiing</a><a href="#/trip/ice">Svalbard ski and sail</a><a href="#/trip/everest">Everest Base Camp trek</a><a href="#/trip/kili">Kilimanjaro</a><a href="#/trip/pack">Patagonia W Trek</a><a href="#/trip/costa">Costa Rica surfing</a></div>
-    <div><h4>Join</h4><a href="#/book">Count me in</a><a href="#/faq">Questions</a><a href="mailto:32northexp@gmail.com">Email us</a><h4 style="margin-top:22px">Media</h4><a href="#/media">32 North Media</a><a href="https://calendar.app.google/R5NTQZyn5gSPKeSa6" target="_blank" rel="noopener">Book a call</a></div>
+    <div><h4>Join</h4><a href="#/join">Crew Pass</a><a href="#/season">The season</a><a href="#/book">Ask about a trip</a><a href="#/faq">Questions</a><a href="mailto:32northexp@gmail.com">Email us</a><h4 style="margin-top:22px">Media</h4><a href="#/media">32 North Media</a><a href="https://calendar.app.google/R5NTQZyn5gSPKeSa6" target="_blank" rel="noopener">Book a call</a></div>
     <div><h4>Company</h4><a href="#/about">About</a><a href="#/partners">Partner standards</a><a href="#/pathways">Pathways</a><a href="#/conservation">Conservation</a><a href="#/science">Science expeditions</a><a href="#/team">Science team</a><a href="#/films">Films</a><button type="button" id="replay">Replay the intro</button></div>
   </div>
   <div class="wrap fine2">© 2026 32 North. Expeditions and Media.</div>
@@ -2663,7 +2791,7 @@ window.scrollTo(0, 0);
     if (!document.querySelector('.view[data-view="' + name + '"]')) name = 'home';
     if (name === 'trips'){ var fb = document.querySelector('.filters button[data-f="' + (p[1] || 'all') + '"]'); if (fb) fb.click(); }
     if (name === 'book'){ if (p[1] && byId[p[1]]) st.trip = byId[p[1]].name; step = 0; paint(); }
-    if (name !== 'trip') document.title = name === 'media' ? '32 North Media' : '32 North Expeditions. Life at new latitudes.';
+    if (name !== 'trip') document.title = name === 'media' ? '32 North Media' : name === 'join' ? 'Join the Class of 2027 | 32 North' : name === 'season' ? 'The season | 32 North' : '32 North Expeditions. Come alone. Leave with a crew.';
     all('video').forEach(function(v){ if (!v.closest('#intro') && !v.hasAttribute('data-auto')) v.pause(); });
     view = name;
     top.classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false');
@@ -2695,7 +2823,7 @@ window.scrollTo(0, 0);
       var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; var el = e.target; io.unobserve(el); el.classList.add('in');
         setTimeout(function(){ el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, 1400); }); }, {rootMargin: '0px 0px -8% 0px', threshold: .08});
       var sel = '.headrow, section h2, .lede, .cat, .feat, .teamband .wrap > *, .band, .simg, .stx, .filmtease, .slot, .sgrid.wide .scard, .creed > div, .steps > div, .view[data-view="home"] .grid > .card, .person, .facts, .form, details';
-      var arm = function(){ all(sel).forEach(function(el){ if (el.dataset.rv) return; el.dataset.rv = 1; var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      var arm = function(){ all(sel).forEach(function(el){ if (el.dataset.rv9) return; el.dataset.rv9 = 1; var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
         el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 5) * 80 + 'ms'; io.observe(el); }); };
       arm(); setTimeout(arm, 1200);
     }

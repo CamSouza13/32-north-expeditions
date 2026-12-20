@@ -1507,6 +1507,100 @@ html body .view section.e6-why,html body .view section.e6-cost,html body .view s
 @media (max-width:760px){html body .view section.e6{height:auto;min-height:0;display:flex;flex-direction:column}.e6-stage{position:relative;inset:auto;height:62vh;order:2;margin-top:6px}.e6-ui{position:relative;left:auto;top:auto;width:auto;padding:28px var(--gutter) 0;order:1}.e6-card{position:relative;right:auto;bottom:auto;width:auto;margin:10px var(--gutter) 24px;order:3}.e6-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.e6-list button{flex:none}}
 html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-.03em!important;white-space:nowrap}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style id="v64">
+:root{--bg:#151515!important;--soft:#1c1c1c!important;--line:#343434!important;--text:#e7e2d6!important;--ink:#f0ece1!important;--cream:#f0ece1!important;--or:#fd5d23!important;--rust:#943b1c!important;--head:"Anton","Impact",sans-serif!important;--body:"Inter","Helvetica Neue",Arial,sans-serif!important;--mono:"Space Mono",ui-monospace,monospace!important;--scr:"Caveat Brush",cursive!important}
+html,body{background:#151515!important;color:var(--text)}
+body{font-family:var(--body)!important}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+::selection{background:var(--or);color:#121212}
+/* type */
+html body h1,html body h2{font-family:var(--head)!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:.005em!important;color:var(--cream)}
+html body h3,html body h4{font-family:var(--head)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.02em!important}
+html body main h1{line-height:.92!important;text-shadow:.05em .05em 0 var(--rust)}
+html body main section h2{line-height:.95!important;text-shadow:.045em .045em 0 var(--rust)}
+html body .eyebrow,html body .phead p,html body .c3-k,html body .e5-mk,html body .c3-cal span,html body .hp-k,html body .e8-half span,html body .type{font-family:var(--mono)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.12em!important;font-size:12.5px!important;color:var(--or)!important}
+mark.hl{background:var(--or);color:#121212;padding:0 .12em;text-shadow:none!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.scr{font-family:var(--scr);color:var(--or);font-size:clamp(22px,2vw,30px);display:inline-block;transform:rotate(-4deg);text-transform:none;letter-spacing:0;line-height:1}
+/* surfaces */
+html body main .view section,html body main .view .e5-new,html body main .view .alt{background-color:#151515!important;color:var(--text)}
+html body main .view section.alt,html body main .view .alt{background-color:#1a1a1a!important}
+html body main .view section.c3-hours{background-color:var(--or)!important;color:#121212}
+html body main .view section.c3-hours h2{color:#121212!important;text-shadow:none}
+html body .view[data-view] {background:#151515}
+html body .lede,html body main p{color:inherit}
+html body .lede{color:#cfc9bc!important}
+html body main .card,html body main .e7-g > div,html body main .c3-cal > div,html body main .c3-steps li,html body main .c3-card,html body main .e6-cost-g > div,html body main details,html body main .person,html body main .facts,html body main .msg,html body main .tripinfo,html body main .cat,html body main .scard{border-radius:4px!important}
+html body main .e7-g > div,html body main .e7-who .e7-g > div,html body main .c3-cal > div,html body main .c3-light li,html body main details,html body main .facts,html body main .msg,html body main .tripinfo{background:#1d1d1d!important;border:2px solid var(--cream)!important;color:var(--text)!important;box-shadow:6px 6px 0 var(--or)}
+html body main .c3-steps li{border:2px solid var(--cream)!important;background:#151515!important;box-shadow:6px 6px 0 #2a2a2a}
+html body main .c3-steps li:first-child,html body main .c3-main{background:var(--or)!important;border-color:var(--or)!important;color:#121212!important;box-shadow:6px 6px 0 #f0ece1}
+html body main .c3-card:not(.c3-main){background:#151515!important;border:2px solid var(--cream)!important}
+html body main .e7-g h3,html body main .c3-cal b,html body main .c3-steps b,html body main .c3-card b{font-family:var(--head)!important;font-weight:400!important;text-transform:uppercase;color:inherit!important;letter-spacing:.02em}
+html body main .c3-cal b,html body main .e7-g h3{color:var(--cream)!important}
+html body main .e7-g p,html body main .c3-cal p,html body main .c3-note,html body main .e7-note{color:#cfc9bc!important}
+/* buttons */
+html body .btn{border-radius:4px!important;font-family:var(--body)!important;font-weight:700!important;background:var(--or)!important;color:#121212!important;border:2px solid var(--or)!important;box-shadow:4px 4px 0 var(--cream)}
+html body .btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--cream)}
+html body .btn.ghost,html body .btn.line{background:transparent!important;color:var(--cream)!important;border-color:var(--cream)!important;box-shadow:none}
+html body .c3-hours .btn,html body .c3-main .btn{background:#121212!important;color:var(--cream)!important;border-color:#121212!important;box-shadow:4px 4px 0 var(--cream)}
+html body main a:not(.btn):not(.card):not(.band):not(.e8-half):not(.e5-m):not(.hp-t):not(.tcard){color:var(--or)}
+html body .c3-sl{color:#121212!important}
+/* header */
+html body .top,html body .top.solid,html body .top.open{background:#121212!important;color:var(--cream)!important;border-color:#2a2a2a!important}
+html body .top .logo .m32-d{display:none!important}
+html body .top .logo .m32-l{display:block!important}
+html body .top nav a{font-family:var(--mono)!important;font-size:13px!important;text-transform:uppercase;letter-spacing:.08em}
+html body .top nav a.cta{background:var(--or)!important;border-color:var(--or)!important;color:#121212!important;border-radius:4px!important;font-weight:700}
+html body .top .menu{background:transparent!important;color:var(--cream)!important;border:2px solid var(--cream)!important;border-radius:4px!important;font-family:var(--mono)}
+html body .top.open nav a:not(.cta){background:#121212!important;color:var(--cream)!important;border-color:#2a2a2a!important}
+/* hero */
+html body .e5-htx h1{font-size:clamp(56px,9vw,150px)!important;max-width:11ch}
+html body .e5-shade{background:linear-gradient(180deg,rgba(18,18,18,.35),rgba(18,18,18,.15) 40%,rgba(18,18,18,.9))!important}
+html body .e5-hero::after{content:"";position:absolute;right:clamp(20px,5vw,80px);top:clamp(80px,12vh,140px);width:clamp(70px,8vw,120px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23fd5d23' stroke-width='4' stroke-linecap='round'%3E%3Ccircle cx='60' cy='62' r='20'/%3E%3Cpath d='M60 18v14M60 92v12M18 62h14M90 62h14M30 32l9 9M81 83l9 9M90 32l-9 9M39 83l-9 9'/%3E%3C/svg%3E") center/contain no-repeat;z-index:3;pointer-events:none}
+.e5-yes{display:block;margin-top:12px}
+/* page heads as taped photos */
+html body .phead{border:10px solid var(--cream)!important;border-radius:2px!important;box-shadow:12px 12px 0 var(--or)!important;transform:rotate(-.6deg);overflow:visible!important;margin-top:18px!important}
+html body .phead::before{content:"";position:absolute;z-index:3;left:6%;top:-22px;width:120px;height:34px;background:rgba(220,216,205,.55);transform:rotate(-8deg)}
+html body .phead::after{content:"";position:absolute;z-index:3;right:5%;top:-20px;width:110px;height:32px;background:rgba(220,216,205,.55);transform:rotate(9deg)}
+html body .phead h1{position:relative;z-index:2}
+/* heading waves */
+html body main .c3-head h2::after,html body main .phead h1::after{content:"";display:block;width:min(260px,70%);height:12px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 Q5 0 10 5 T20 5 T30 5 T40 5' fill='none' stroke='%23fd5d23' stroke-width='2.4'/%3E%3C/svg%3E") left center/40px 10px repeat-x}
+html body main section.c3-hours .c3-big::after{content:"";display:block;width:220px;height:70px;margin-top:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 70' fill='none' stroke='%23121212' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 62 L52 14 L74 36 L100 8 L150 62'/%3E%3Cpath d='M120 62 L160 26 L182 46 L196 34 L216 62'/%3E%3Cpath d='M4 68 Q14 63 24 68 T44 68 T64 68 T84 68'/%3E%3C/svg%3E") left/contain no-repeat}
+/* forms */
+html body .form input,html body .form textarea,html body .form select,html body .wform input,html body .wform textarea,html body .wform select{background:#1d1d1d!important;color:var(--cream)!important;border:2px solid #444!important;border-radius:4px!important}
+html body .wform input:focus,html body .wform select:focus,html body .wform textarea:focus{border-color:var(--or)!important}
+html body .checks li{border-color:#2e2e2e!important;color:var(--text)}
+/* bands, list, footer */
+html body .band b{font-family:var(--head)!important;font-weight:400;text-transform:uppercase;text-shadow:.05em .05em 0 var(--rust)}
+html body .listband{background:#1a1a1a!important;color:var(--text)!important}
+html body .listband h2{color:var(--cream)!important}
+html body footer{background:#0f0f0f!important;border-top:2px solid #2a2a2a}
+html body footer h4{font-family:var(--mono)!important;font-size:12.5px!important;letter-spacing:.12em!important;color:var(--or)!important}
+html body footer a,html body footer p,html body footer button{color:#cfc9bc!important}
+@media (max-width:760px){html body .phead{transform:none;border-width:6px!important;box-shadow:7px 7px 0 var(--or)!important}html body .e5-hero::after{top:70px;width:64px}}
+@media (prefers-reduced-motion:reduce){html body .btn:hover{transform:none}}
+html body main .view :is(h1,h2,h3,h4,h5,summary,b,strong,dt,th,label):not(.eyebrow):not(.c3-k):not(.e5-mk):not(.type):not(.scr):not(.hl):not(.err):not(.sent):not(.hp-k):not(.phead p):not(.c3-cal span):not(.e8-half span):not(.c3-main *):not(.c3-hours *):not(.c3-steps li:first-child *):not(.btn):not(.btn *):not(.c3-steps li:first-child):not(.pz-tag):not(.pf-card em):not(.lg-row span.on):not(.prog li.on){color:var(--cream)!important}
+html body main .view :is(p,li,span,i,em,small,dd,td,figcaption,blockquote,output):not(.eyebrow):not(.c3-k):not(.e5-mk):not(.type):not(.scr):not(.hl):not(.err):not(.sent):not(.hp-k):not(.phead p):not(.c3-cal span):not(.e8-half span):not(.c3-main *):not(.c3-hours *):not(.c3-steps li:first-child *):not(.btn):not(.btn *):not(.c3-steps li:first-child):not(.pz-tag):not(.pf-card em):not(.lg-row span.on):not(.prog li.on){color:#cfc9bc!important}
+html body main .view section{color:var(--text)!important}
+html body main .view section.c3-hours{color:#121212!important}
+html body main .view .c3-main :is(li,p,b,span:not(.scr)){color:#121212!important}
+html body main .form,html body main .e9-form,html body main table,html body main th,html body main td,html body main .stickbar,html body main .e5-tag{background:#1d1d1d!important;border-color:#3a3a3a!important}
+html body main .pill{background:#262626!important;border:1px solid #444!important}html body main .pill.ok{border-color:var(--or)!important}
+html body main .e8-half i,html body main .band i,html body main .tcard .go{background:#121212!important;border:2px solid var(--cream)!important;color:var(--cream)!important;border-radius:4px!important}
+html body .listband :is(p,label,h2,span){color:var(--cream)!important}
+html body main .pz-tag,html body main .pf-card em,html body main .lg-row span.on{color:#121212!important}
+html body main .tk,html body main .filters button,html body main button.arrow,html body main .count button{background:#1d1d1d!important;color:var(--cream)!important;border:2px solid #555!important;border-radius:4px!important}
+html body main .tk[aria-pressed="true"],html body main .filters button[aria-pressed="true"]{background:var(--or)!important;border-color:var(--or)!important;color:#121212!important}
+html body main .prog li.on{background:var(--or)!important;color:#121212!important}
+html body main a.go{background:var(--or)!important;color:#121212!important;border-radius:4px!important}
+html body main .view section .c3-head h2,html body main .view section .c3-hx h2{font-family:var(--head)!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:.01em!important;line-height:1!important}
+html body main .view .c3-big b,html body main .view .c3-big span,html body main .view .c3-main li,html body main .view .c3-steps b,html body main .view .c3-card b,html body main .view .c3-cal b{font-family:var(--head)!important;font-weight:400!important}
+html body main .view .c3-main li{font-size:clamp(19px,1.6vw,23px)!important;letter-spacing:.01em}
+html body .e5-htx h1{line-height:1!important}
+html body mark.hl{padding:0 .1em;line-height:1}
+html body .e5-hbtn .btn{border-radius:4px!important}
+html body mark.hl{display:inline-block!important;line-height:.9!important;padding:.06em .1em .02em!important;margin:.04em 0;vertical-align:baseline}
+</style>
 </head>
 <body>
 
@@ -1540,9 +1634,9 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
     <video class="e5-vid" src="hero62.mp4" poster="hero62_p.jpg" muted loop playsinline autoplay preload="metadata" data-auto aria-hidden="true"></video>
     <div class="e5-shade"></div>
     <div class="e5-htx">
-      <h1>Come alone. Leave with a crew.</h1>
+      <h1>Come alone. Leave with a <mark class="hl">crew.</mark></h1>
       <p>A San Diego crew of 8 to 10 people and a whole season outside together: surf days, trail days, a crossing and a week aboard. Same faces all year.</p>
-      <div class="e5-hbtn"><a class="btn inv" href="#/join">Join the Class of 2027</a><a class="btn line" href="#/season">How a season works</a></div>
+      <div class="e5-hbtn"><a class="btn inv" href="#/join">Join the Class of 2027</a><a class="btn line" href="#/season">How a season works</a></div><span class="scr e5-yes">(yes, you)</span>
     </div>
   </div>
 
@@ -1552,7 +1646,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
       <div class="e8-dim"></div>
       <div class="e8-lines">
         <h2>Why we started this</h2>
-        <p>We had the adventures. We didn&rsquo;t have the people.</p>
+        <p>We had the adventures. We didn&rsquo;t have the <mark class="hl">people.</mark></p>
         <p class="sm">Between the two of us, we&rsquo;ve restored coral in the Florida Keys, pulled marine debris off O&lsquo;ahu&rsquo;s coast, earned a captain&rsquo;s license and chased swells up and down the Pacific. Most of it, we did alone. The people we met on trips were great for five days, then gone.</p>
         <p>So we started the thing we were looking for: a small crew that keeps going after the trip ends.</p>
       </div>
@@ -1561,7 +1655,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
   </section>
 
   <section class="c3-crew"><div class="wrap">
-    <div class="c3-head"><h2>A crew, not a trip</h2><p>Nobody needs another trip. Most of us need people to go with, and to come back to.</p></div>
+    <div class="c3-head"><h2>A crew, <mark class="hl">not a trip.</mark></h2><p>Nobody needs another trip. Most of us need people to go with, and to come back to.</p></div>
     <ol class="c3-steps">
       <li><b>Get your pass</b><span>Then fill out a short survey about you, your schedule and what you&rsquo;re into.</span></li>
       <li><b>Meet your crew</b><span>We put you with 8 to 10 people at a similar stage of life. Same faces, all season.</span></li>
@@ -1595,7 +1689,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
   </div></section>
 
   <section class="c3-pass"><div class="wrap">
-    <div class="c3-head"><h2>The Crew Pass</h2><p>One yearly pass. One crew. A whole season of days outside and the people who turn into your people.</p></div>
+    <div class="c3-head"><h2>Join the <mark class="hl">season.</mark></h2><p>One yearly pass. One crew. A whole season of days outside and the people who turn into your people.</p></div>
     <div class="c3-pgrid">
       <div class="c3-card c3-main">
         <span class="c3-k">Crew Pass &middot; Class of 2027</span>
@@ -1608,7 +1702,7 @@ html body .e5-nums b{font-size:clamp(34px,3.5vw,54px)!important;letter-spacing:-
           <li>First pick on add-on trips</li>
           <li>Your logbook, signed by your crew</li>
         </ul>
-        <p class="c3-fine">Founding passes go to the founding list first.</p>
+        <p class="c3-fine">Founding passes go to the founding list first.</p><span class="scr" style="color:#121212">start here</span>
         <a class="btn" href="#/join">Request a founding pass</a>
       </div>
       <div class="c3-side">

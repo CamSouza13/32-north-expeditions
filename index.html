@@ -1601,6 +1601,47 @@ html body mark.hl{padding:0 .1em;line-height:1}
 html body .e5-hbtn .btn{border-radius:4px!important}
 html body mark.hl{display:inline-block!important;line-height:.9!important;padding:.06em .1em .02em!important;margin:.04em 0;vertical-align:baseline}
 </style>
+<style id="v65">
+/* hero: no stock video, kinetic type */
+html body .e5-hero video,html body .e5-hero .e5-bgv{display:none!important}
+html body .e5-hero{background:#151515!important}
+html body .e5-hero::after{display:none!important}
+.k-w{display:inline-block;opacity:0;transform:translateY(.25em) scale(1.35);filter:blur(6px)}
+.k-go .k-w{animation:kslam .42s cubic-bezier(.2,1.4,.4,1) forwards}
+.k-go mark.hl{animation:kbox .55s cubic-bezier(.2,1.6,.35,1) forwards;transform-origin:left center;opacity:0}
+@keyframes kslam{to{opacity:1;transform:none;filter:none}}
+@keyframes kbox{0%{opacity:0;transform:scaleX(0)}60%{opacity:1}100%{opacity:1;transform:none}}
+.k-sun{position:absolute;right:clamp(20px,6vw,110px);top:clamp(90px,14vh,160px);width:clamp(80px,10vw,150px);z-index:3;pointer-events:none}
+.k-sun *{stroke:#fd5d23;stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:140;stroke-dashoffset:140}
+.k-go .k-sun *{animation:kdraw 1s ease forwards}
+.k-wave{display:block;width:min(420px,70%);height:16px;margin:.25em 0 0}
+.k-wave path{stroke:#fd5d23;stroke-width:3;fill:none;stroke-dasharray:600;stroke-dashoffset:600}
+.k-go .k-wave path{animation:kdraw 1.1s ease forwards}
+@keyframes kdraw{to{stroke-dashoffset:0}}
+.k-mtn{position:absolute;left:0;right:0;width:100%;bottom:0;height:clamp(90px,16vh,170px);z-index:1;pointer-events:none;opacity:.9}
+.k-mtn path{stroke:#2b2b2b;stroke-width:2;fill:#1b1b1b}
+html body .e5-hero .e5-htx{z-index:4}
+@media (max-width:760px){.k-mtn{height:70px}}
+.k-sub{opacity:0;transform:translateY(12px)}
+.k-go .k-sub{animation:kfade .6s ease forwards}
+@keyframes kfade{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.k-w,.k-sub,.k-go mark.hl{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}.k-sun *,.k-wave path{stroke-dashoffset:0!important;animation:none!important}}
+/* hours stack */
+.k-stack{margin-top:26px;display:grid;gap:6px;max-width:640px}
+.k-row{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:12px;font:700 12px/1 "Space Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:#121212}
+.k-row i{display:block;height:18px;background:#121212;border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.3,1.2,.5,1);position:relative}
+.k-row i b{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font:inherit;white-space:nowrap;color:#121212}
+.k-stack.on .k-row i{transform:none}
+@media (max-width:760px){.k-row{grid-template-columns:96px 1fr;font-size:11px}}
+@media (prefers-reduced-motion:reduce){.k-row i{transform:none;transition:none}}
+html body main .c3-main .k-cardimg{display:block;width:100%;height:clamp(180px,20vw,250px);object-fit:cover;object-position:40% 45%;margin:-4px 0 18px;border:2px solid #121212;border-radius:4px;transform:rotate(-1.2deg);box-shadow:6px 6px 0 #121212}
+.k-map{margin:clamp(18px,3vw,34px) 0 clamp(26px,4vw,46px);position:relative}
+.k-map img,.k-doodle img{display:block;width:100%;height:auto;border:2px solid #f0ece1;border-radius:4px;box-shadow:8px 8px 0 #fd5d23}
+.k-doodle{margin:26px 0 0;max-width:440px;transform:rotate(-1.6deg);position:relative}
+.k-doodle::before,.k-map::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(240,236,225,.55);transform:rotate(-3deg);z-index:2}
+.k-map figcaption,.k-doodle figcaption{margin-top:12px;font:400 11px/1.3 "Space Mono",monospace;letter-spacing:.06em;color:#a9a397}
+@media (max-width:760px){.k-doodle{max-width:none}}
+</style>
 </head>
 <body>
 
@@ -1692,6 +1733,7 @@ html body mark.hl{display:inline-block!important;line-height:.9!important;paddin
     <div class="c3-head"><h2>Join the <mark class="hl">season.</mark></h2><p>One yearly pass. One crew. A whole season of days outside and the people who turn into your people.</p></div>
     <div class="c3-pgrid">
       <div class="c3-card c3-main">
+        <img class="k-cardimg" src="crew-pass.jpg" alt="Illustrative mockup of a black Crew Pass card with an orange stripe, Class of 2027" loading="lazy" width="1200" height="1005">
         <span class="c3-k">Crew Pass &middot; Class of 2027</span>
         <ul>
           <li>Matched into a crew of 8 to 10</li>
@@ -2254,6 +2296,7 @@ html body mark.hl{display:inline-block!important;line-height:.9!important;paddin
     </div></section>
     <section class="alt"><div class="wrap">
       <div class="c3-head dark"><h2>The 2027 season, roughly</h2><p>Dates go to members first. Hours are estimates.</p></div>
+      <figure class="k-map"><img src="season-map.jpg" alt="Illustrated map of the 2027 season route: San Diego, Big Bear, the Sierra and Catalina" loading="lazy" width="2000" height="1129"><figcaption>Illustration. Route not to scale.</figcaption></figure>
       <div class="c3-cal">
         <div><span>Every month</span><b>Crew meetup</b><p>Your crew, a couple of hours, somewhere good.</p></div>
         <div><span>January</span><b>Season opener</b><p>Every crew, one long table.</p></div>
@@ -2267,7 +2310,7 @@ html body mark.hl{display:inline-block!important;line-height:.9!important;paddin
       <p class="c3-note">Add-on trips for members, priced separately: Big Bear in February, Tofino in June, and the trips on the <a href="#/trips">trips page</a>.</p>
     </div></section>
     <section><div class="wrap two">
-      <div><h2>What the pass includes</h2></div>
+      <div><h2>What the pass includes</h2><figure class="k-doodle"><img src="crew-fire.jpg" alt="Hand-drawn illustration of a group around a beach campfire with surfboards" loading="lazy" width="1100" height="1100"><figcaption>Illustration</figcaption></figure></div>
       <div><ul class="checks"><li>Matched into a crew of 8 to 10</li><li>A meetup every month</li><li>A full season of crew days</li><li>A crew host who keeps the group going</li><li>Season opener and closer with every crew</li><li>First pick and member rates on add-on trips</li><li>Your logbook, signed by your crew</li><li>One conservation day each season with a named partner</li></ul></div>
     </div></section>
     <a class="band" href="#/join" style="background-image:url(peaks.jpg)"><span><b>Come alone if you have to</b><i>Request a founding pass</i></span></a>
@@ -3615,6 +3658,62 @@ window.scrollTo(0, 0);
     var a = e.target.closest && e.target.closest('a[href="#m-start"]'); if (!a) return;
     e.preventDefault(); var t = document.getElementById('m-start'); if (t) t.scrollIntoView({behavior:'smooth'});
   });
+})();
+</script>
+<script id="k65">
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hero(){
+    var box = document.querySelector('.e5-htx'); if(!box || box.dataset.k) return; box.dataset.k = 1;
+    var h1 = box.querySelector('h1'); var hero = box.closest('.e5-hero') || box.parentNode;
+    var i = 0;
+    [].slice.call(h1.childNodes).forEach(function(n){
+      if(n.nodeType === 3){
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t) return;
+          if(/^\s+$/.test(t)){ frag.appendChild(document.createTextNode(t)); return; }
+          var sp = document.createElement('span'); sp.className = 'k-w'; sp.textContent = t;
+          sp.style.animationDelay = (0.15 + i++ * 0.13) + 's'; frag.appendChild(sp);
+        });
+        h1.replaceChild(frag, n);
+      } else if(n.tagName === 'MARK'){ n.style.animationDelay = (0.25 + i++ * 0.13) + 's'; }
+    });
+    var NS = 'http://www.w3.org/2000/svg';
+    var w = document.createElementNS(NS,'svg'); w.setAttribute('class','k-wave'); w.setAttribute('viewBox','0 0 420 16'); w.setAttribute('aria-hidden','true');
+    var d = 'M0 8'; for(var x=0;x<420;x+=20){ d += ' Q'+(x+5)+' '+(x%40?14:2)+' '+(x+10)+' 8 T'+(x+20)+' 8'; }
+    var p = document.createElementNS(NS,'path'); p.setAttribute('d', d); p.style.animationDelay = (0.3 + i*0.13) + 's'; w.appendChild(p);
+    h1.insertAdjacentElement('afterend', w);
+    var sun = document.createElementNS(NS,'svg'); sun.setAttribute('class','k-sun'); sun.setAttribute('viewBox','0 0 120 120'); sun.setAttribute('aria-hidden','true');
+    var c = document.createElementNS(NS,'circle'); c.setAttribute('cx','60'); c.setAttribute('cy','62'); c.setAttribute('r','20'); c.style.animationDelay='.2s'; sun.appendChild(c);
+    [[60,18,60,32],[60,92,60,104],[18,62,32,62],[90,62,104,62],[30,32,39,41],[81,83,90,92],[90,32,81,41],[39,83,30,92]].forEach(function(r,k){
+      var l = document.createElementNS(NS,'line'); l.setAttribute('x1',r[0]); l.setAttribute('y1',r[1]); l.setAttribute('x2',r[2]); l.setAttribute('y2',r[3]); l.style.animationDelay=(0.6+k*0.06)+'s'; sun.appendChild(l);
+    });
+    hero.appendChild(sun);
+    var m = document.createElementNS(NS,'svg'); m.setAttribute('class','k-mtn'); m.setAttribute('viewBox','0 0 1440 170'); m.setAttribute('preserveAspectRatio','none'); m.setAttribute('aria-hidden','true');
+    var mp = document.createElementNS(NS,'path'); mp.setAttribute('d','M0 170 L0 120 L120 70 L210 110 L330 40 L470 120 L560 90 L700 20 L820 105 L930 75 L1060 130 L1180 60 L1300 115 L1440 80 L1440 170 Z'); m.appendChild(mp);
+    hero.insertBefore(m, hero.firstChild.nextSibling);
+    [].slice.call(box.children).forEach(function(el){ if(el !== h1 && el !== w){ el.classList.add('k-sub'); el.style.animationDelay = (0.4 + i*0.13) + 's'; } });
+    requestAnimationFrame(function(){ box.classList.add('k-go'); hero.classList.add('k-go'); });
+  }
+  function stack(){
+    var hx = document.querySelector('.c3-hx'); if(!hx || hx.dataset.k) return; hx.dataset.k = 1;
+    var rows = [['Trail day',6],['Surf day',12],['Sierra trek',40],['Catalina',52],['Week aboard',100]];
+    var st = document.createElement('div'); st.className = 'k-stack'; st.setAttribute('role','img');
+    st.setAttribute('aria-label','About 210 hours over a season: trail day 6, surf day 12, Sierra trek 40, Catalina crossing 52, a week aboard 100 or more');
+    rows.forEach(function(r,k){ var d = document.createElement('div'); d.className = 'k-row'; d.innerHTML = '<span>'+r[0]+'</span><i style="width:'+(r[1]*0.82)+'%;transition-delay:'+(k*0.3)+'s"><b>'+r[1]+(k===4?'+':'')+' h</b></i>'; st.appendChild(d); });
+    var links = hx.querySelector('.c3-links'); hx.insertBefore(st, links);
+    var big = document.querySelector('.c3-big b');
+    function run(){
+      st.classList.add('on');
+      if(!big || reduce) return; var t0 = null, dur = 1900;
+      function tick(t){ if(!t0) t0 = t; var f = Math.min(1,(t-t0)/dur); big.textContent = Math.round(200*(1-Math.pow(1-f,3))) + (f===1?'+':''); if(f<1) requestAnimationFrame(tick); }
+      requestAnimationFrame(tick);
+    }
+    if('IntersectionObserver' in window){ var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ io.disconnect(); run(); } },{threshold:.45}); io.observe(hx); } else run();
+  }
+  function go(){ hero(); stack(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
 </body>

@@ -1601,10 +1601,28 @@ html body mark.hl{padding:0 .1em;line-height:1}
 html body .e5-hbtn .btn{border-radius:4px!important}
 html body mark.hl{display:inline-block!important;line-height:.9!important;padding:.06em .1em .02em!important;margin:.04em 0;vertical-align:baseline}
 </style>
+<style id="v66">
+#fire{position:fixed;inset:0;z-index:400;background:#151515;overflow:hidden;transition:opacity 1.1s ease}
+#fire video,#fire .f-post{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 64%;animation:fpush 9s cubic-bezier(.25,.1,.3,1) forwards}
+#fire .f-post{background:url(fire_p.jpg) center/cover}
+#fire video{opacity:0;transition:opacity .5s}
+#fire video.on{opacity:1}
+@keyframes fpush{from{transform:scale(1)}to{transform:scale(1.06)}}
+#fire.through{opacity:0;pointer-events:none}
+#fire.through video,#fire.through .f-post{transform:scale(1.9)!important;transition:transform 1.2s cubic-bezier(.6,0,.8,.4);animation:none}
+#fire .f-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 64%,rgba(253,93,35,0) 0,rgba(253,93,35,0) 30%,rgba(10,10,10,.55) 100%);pointer-events:none}
+#fire.through .f-glow{background:radial-gradient(circle at 50% 64%,rgba(253,93,35,.9) 0,rgba(253,93,35,.35) 35%,rgba(21,21,21,1) 80%);transition:background 1s}
+#fire .f-ui{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(16px,4vh,40px);display:flex;gap:10px;z-index:2}
+#fire .f-ui button{font:700 12px/1 "Space Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:#f0ece1;background:rgba(21,21,21,.6);border:1.5px solid #f0ece1;border-radius:4px;padding:11px 14px;min-height:44px;cursor:pointer}
+#fire .f-ui button:focus-visible{outline:2px solid #fd5d23;outline-offset:3px}
+#fire .f-cap{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,4vh,40px);font:400 11px/1.3 "Space Mono",monospace;letter-spacing:.06em;color:rgba(240,236,225,.7);z-index:2}
+html.fire-on{overflow:hidden}
+@media (prefers-reduced-motion:reduce){#fire{display:none}}
+</style>
 <style id="v65">
 /* hero: no stock video, kinetic type */
 html body .e5-hero video,html body .e5-hero .e5-bgv{display:none!important}
-html body .e5-hero{background:#151515!important}
+html body .e5-hero{background:linear-gradient(90deg,rgba(21,21,21,.94) 0%,rgba(21,21,21,.82) 45%,rgba(21,21,21,.45) 100%),linear-gradient(0deg,rgba(21,21,21,.9) 0%,rgba(21,21,21,0) 35%),#151515 url(fire_end.jpg) 50% 60%/cover!important}
 html body .e5-hero::after{display:none!important}
 .k-w{display:inline-block;opacity:0;transform:translateY(.25em) scale(1.35);filter:blur(6px)}
 .k-go .k-w{animation:kslam .42s cubic-bezier(.2,1.4,.4,1) forwards}
@@ -1645,6 +1663,13 @@ html body main .c3-main .k-cardimg{display:block;width:100%;height:clamp(180px,2
 </head>
 <body>
 
+<div id="fire" role="dialog" aria-label="Opening animation: a crew around a campfire">
+  <div class="f-post"></div>
+  <video id="f-vid" src="fire.mp4" playsinline preload="auto" aria-hidden="true"></video>
+  <div class="f-glow"></div>
+  <span class="f-cap">Illustration</span>
+  <div class="f-ui"><button type="button" id="f-snd" aria-pressed="false">Sound on</button><button type="button" id="f-skip">Skip</button></div>
+</div>
 <div id="intro" aria-hidden="true">
   <div class="back"></div>
   <video id="v-ski" muted playsinline></video>
@@ -3660,6 +3685,43 @@ window.scrollTo(0, 0);
   });
 })();
 </script>
+<script id="k66">
+(function(){
+  var f = document.getElementById('fire'); if (!f) return;
+  var v = document.getElementById('f-vid'), snd = document.getElementById('f-snd'), root = document.documentElement;
+  var seen = false; try { seen = sessionStorage.getItem('32n-fire') === '1'; } catch(e){}
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function killOld(){ var sk = document.getElementById('skip'); if (sk) sk.click(); }
+  if (seen || reduce){ f.remove(); return; }
+  root.classList.add('fire-on');
+  killOld(); setTimeout(killOld, 300);
+  var gone = false, timer;
+  function go(){
+    if (gone) return; gone = true; clearTimeout(timer);
+    try { sessionStorage.setItem('32n-fire','1'); } catch(e){}
+    f.classList.add('through'); root.classList.remove('fire-on'); window.dispatchEvent(new Event('firedone'));
+    window.scrollTo(0,0);
+    var vol = v.volume, t0 = performance.now();
+    (function fade(t){ var k = Math.min(1,(t-t0)/1100); v.volume = Math.max(0, Math.min(1, vol*(1-k))); if (k<1) requestAnimationFrame(fade); })(t0);
+    setTimeout(function(){ v.pause(); f.remove(); }, 1200);
+  }
+  function play(muted){ v.muted = muted; var p = v.play(); return p && p.then ? p : Promise.resolve(); }
+  play(false).then(function(){ snd.textContent = 'Sound off'; snd.setAttribute('aria-pressed','true'); })
+    .catch(function(){ play(true).catch(function(){}); });
+  v.addEventListener('playing', function(){ v.classList.add('on'); }, {once:true});
+  v.addEventListener('ended', go);
+  timer = setTimeout(go, 10500);
+  snd.addEventListener('click', function(e){
+    e.stopPropagation(); v.muted = !v.muted; if (!v.muted){ v.volume = 1; v.play(); }
+    snd.textContent = v.muted ? 'Sound on' : 'Sound off'; snd.setAttribute('aria-pressed', String(!v.muted));
+  });
+  document.getElementById('f-skip').addEventListener('click', function(e){ e.stopPropagation(); go(); });
+  f.addEventListener('click', go);
+  window.addEventListener('wheel', go, {once:true, passive:true});
+  window.addEventListener('touchmove', go, {once:true, passive:true});
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === ' ' || e.key === 'ArrowDown') go(); });
+})();
+</script>
 <script id="k65">
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3694,7 +3756,8 @@ window.scrollTo(0, 0);
     var mp = document.createElementNS(NS,'path'); mp.setAttribute('d','M0 170 L0 120 L120 70 L210 110 L330 40 L470 120 L560 90 L700 20 L820 105 L930 75 L1060 130 L1180 60 L1300 115 L1440 80 L1440 170 Z'); m.appendChild(mp);
     hero.insertBefore(m, hero.firstChild.nextSibling);
     [].slice.call(box.children).forEach(function(el){ if(el !== h1 && el !== w){ el.classList.add('k-sub'); el.style.animationDelay = (0.4 + i*0.13) + 's'; } });
-    requestAnimationFrame(function(){ box.classList.add('k-go'); hero.classList.add('k-go'); });
+    function kgo(){ requestAnimationFrame(function(){ box.classList.add('k-go'); hero.classList.add('k-go'); }); }
+    if (document.getElementById('fire')) window.addEventListener('firedone', function(){ setTimeout(kgo, 500); }, {once:true}); else kgo();
   }
   function stack(){
     var hx = document.querySelector('.c3-hx'); if(!hx || hx.dataset.k) return; hx.dataset.k = 1;
